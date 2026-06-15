@@ -1,0 +1,41 @@
+Version 3.2 HI-TECH Software Intermediate Code
+[; ;Debug.h: 2: extern unsigned char char_var_dbg1;
+[; ;Debug.h: 3: extern unsigned char char_var_dbg2;
+[; ;Debug.h: 4: extern unsigned char char_var_dbg3;
+[; ;Debug.h: 5: extern unsigned char char_var_dbg4;
+[; ;Debug.h: 6: extern unsigned int int_var_dbg;
+[; ;Debug.h: 7: extern unsigned int int_var_dbg1;
+[; ;Debug.h: 8: extern unsigned int int_var_dbg2;
+[; ;Debug.h: 9: extern unsigned long long_var_dbg1;
+[; ;Debug.h: 10: extern unsigned long long_var_dbg2;
+[; ;Debug.h: 11: extern unsigned long long_var_dbg3;
+"13 Debug.c
+[v _char_var_dbg1 `uc ~T0 @X0 1 e ]
+[; ;Debug.c: 13: unsigned char char_var_dbg1;
+"14
+[v _char_var_dbg2 `uc ~T0 @X0 1 e ]
+[; ;Debug.c: 14: unsigned char char_var_dbg2;
+"15
+[v _char_var_dbg3 `uc ~T0 @X0 1 e ]
+[; ;Debug.c: 15: unsigned char char_var_dbg3;
+"16
+[v _char_var_dbg4 `uc ~T0 @X0 1 e ]
+[; ;Debug.c: 16: unsigned char char_var_dbg4;
+"17
+[v _int_var_dbg `ui ~T0 @X0 1 e ]
+[; ;Debug.c: 17: unsigned int int_var_dbg;
+"18
+[v _int_var_dbg1 `ui ~T0 @X0 1 e ]
+[; ;Debug.c: 18: unsigned int int_var_dbg1;
+"19
+[v _int_var_dbg2 `ui ~T0 @X0 1 e ]
+[; ;Debug.c: 19: unsigned int int_var_dbg2;
+"20
+[v _long_var_dbg1 `ul ~T0 @X0 1 e ]
+[; ;Debug.c: 20: unsigned long long_var_dbg1;
+"21
+[v _long_var_dbg2 `ul ~T0 @X0 1 e ]
+[; ;Debug.c: 21: unsigned long long_var_dbg2;
+"22
+[v _long_var_dbg3 `ul ~T0 @X0 1 e ]
+[; ;Debug.c: 22: unsigned long long_var_dbg3;

@@ -1,0 +1,40 @@
+ build/default/production/main.d  \
+ build/default/production/main.p1:  \
+ main.c  \
+mcc_generated_files/fvr.h  \
+CLEAN_led_mng.h  \
+ui_control_mng.h  \
+visual_mng.h  \
+mcc_generated_files/cmp2.h  \
+ALARM_mng.h  \
+mcc_generated_files/mcc.h  \
+system_power_ranking.h  \
+mls_manager.h  \
+communication.h  \
+zombie_mode.h  \
+freeze_heaters_fnct.h  \
+mcc_generated_files/eusart1.h  \
+DEMO_mode.h  \
+mcc_generated_files/device_config.h  \
+ifd_hygiene_maintenance.h  \
+beverage_preselection.h  \
+led_cfg.h  \
+machine_status.h  \
+coffee_fnct.h  \
+flowmeter_mng.h  \
+system_tic.h  \
+triac_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+click_clack_sound_mng.h  \
+mcc_generated_files/adcc.h  \
+triac_timer.h  \
+auto_off_fnct.h  \
+pump_mng.h  \
+machine_ini.h 

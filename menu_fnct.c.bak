@@ -1,0 +1,540 @@
+
+#include "mcc_generated_files/mcc.h"
+#include "menu_fnct.h"
+#include "system_tic.h"
+#include "led_cfg.h"
+#include "auto_off_fnct.h"
+#include "eeprom_mng.h"
+#include "Descale_fnct.h"
+#include "Input_filtering.h"
+#include "statistical_mng.h"
+#include "Debug.h"
+
+bit exec_emptying;
+bit fl_wait_for_no_milk_key;
+
+uint8_t  menu_level;
+uint8_t filtered_key_status;
+uint8_t filtered_key_trn;
+uint8_t menu_enter_timer;
+uint16_t menu_timer;
+
+typedef struct
+{
+    uint8_t unit;
+    uint8_t dozen;
+    uint8_t hundres;
+    uint8_t thousand;
+    uint8_t tens_of_thoudsand;
+}s_numb_elem;
+
+s_numb_elem pt_numb_elem;
+
+union{
+    uint8_t all_key_memory;
+    struct{
+        uint8_t mem_warm_milk:1;
+        uint8_t mem_cof_long:1;
+        uint8_t mem_cof_short:1;
+    }s_single_key;
+}u_keys_mem;
+
+
+bit combokey_timer_expired ();
+void split_number (uint32_t value_to_process, s_numb_elem *pt_struct);
+
+bit vis_count_stat (s_numb_elem *pt_struct);
+
+/*
+ * Funzione di inizializzazione
+ */
+void COMBOKEY_ini()
+{
+    menu_level = 0;
+    menu_enter_timer = LOAD_MENU_MODE_TIMER;
+    fl_wait_for_no_milk_key = 1;
+    u_keys_mem.all_key_memory = 0;
+}
+
+//byte di tasti proveiente della spi e da processare
+void COMBOKEY_get_data(uint8_t act_keys, uint8_t trn_keys)
+{
+    filtered_key_status = act_keys;
+    filtered_key_trn = (trn_keys | 0x18);
+}
+
+/*
+ * Ritorna lo stato di avanzamento della funzione menù
+ */
+uint8_t COMBOKEY_get_status ()
+{
+    return (menu_level);
+}
+
+/*
+ * Verifica la richiesta di esecuzione della funzione clean, l'unica che può essere 
+ * avviata da combo tasti
+ */
+bit COMBOKEY_get_emptying_rq ()
+{
+    return (exec_emptying);
+}
+
+/*
+ * Resetta la richiesta esecuzione svuoatamento.
+ */
+void COMBOKEY_clean_emptying_rq()
+{
+    exec_emptying = 0;   
+}
+
+/*
+ * Funzione da inserire in RTU. Monitora la richiesta di ingresso nel modo menù
+ */
+bit COMBOKEY_check_for_menu_rq ()
+{
+    static bit menu_rq;
+    
+    if (menu_enter_timer != 0 && GET_Sw100msTIC())
+        menu_enter_timer --;
+    
+    if (filtered_key_status == COMBO_IDLE)
+        fl_wait_for_no_milk_key = 0;
+
+    if (filtered_key_status == COMBO_IDLE || fl_wait_for_no_milk_key == 1)
+    {
+        menu_enter_timer = LOAD_MENU_MODE_TIMER;
+        menu_rq = 0;
+    }
+    else
+    {
+        if (filtered_key_status == COMBO_FOR_MENU_ENTER)
+        {
+            if (menu_enter_timer == 0)
+            {
+                //tempo di skip per inattività
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_DEFINE_OPTION;
+                menu_rq = 1;
+            }
+            else
+                menu_rq = 0;
+        }
+        else
+        {
+            menu_rq = 0;
+            menu_enter_timer = LOAD_MENU_MODE_TIMER;
+        }
+    }
+
+    return (menu_rq);
+}
+
+/*
+ * Modo di funzionamento MENU. E' per cazzi suoi.
+ */
+void COMBOKEY_mng()
+{
+    uint32_t tot_coffee;
+    
+    fl_wait_for_no_milk_key = 1;
+    
+    switch (menu_level)
+    {
+        case COMBOKEY_DEFINE_OPTION:
+            //Time is expired. Auto exit
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+
+            u_keys_mem.all_key_memory = 0;
+            
+             LedCfg.status[LED_SHORT_COFFEE] = SET_OFF;
+             LedCfg.status[LED_LONG_COFFEE] = SET_OFF;
+             LedCfg.status[LED_NORMAL_COFFEE] = SET_OFF;
+             LedCfg.status[LED_DESCALE] = SET_BLINK_FAST;
+             LedCfg.status[LED_CLEAN] = SET_BLINK_FAST;
+            
+            if (filtered_key_trn == COMBO_SET_AUTO_OFF)
+            {
+                LED_ini();
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_CHANGE_AUTOFF;
+            }
+            else if (filtered_key_trn == COMBO_SET_EMPTYING)
+            {
+                LED_ini();
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_RQ_EMPTYING;
+            }
+            else if (filtered_key_trn == COMBO_SET_WAT_HARDNESS)
+            {
+                LED_ini();
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_CHANGE_WAT_HARDNESS;
+            }
+            else if (filtered_key_trn == COMBO_SET_STAT_MODE)
+            {
+                LED_ini();
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_STAT_MODE;
+            }
+             
+            if (GET_milk_menu_sts() == MILK_KEY_SHORT_PRESS)
+            {
+                LED_ini();
+                menu_timer = LOAD_MENU_EXIT_TIMER;
+                menu_level = COMBOKEY_DEFAULT_RESET;
+            }
+        break;
+
+        case COMBOKEY_CHANGE_AUTOFF:
+            
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+
+            //nessun tasto premuto, mostro il livello attuale di setting
+            if (filtered_key_trn == COMBO_IDLE)
+            {
+                switch (EeUserPar.auto_off_timer_idx)
+                {
+                    case AUTO_OFF_TABLE_POS_MIN_IDX:
+                        LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_SLOW;
+                        break;
+
+                    case AUTO_OFF_TABLE_POS_MED_IDX:
+                        LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_SLOW;
+                        break;
+
+                    case AUTO_OFF_TABLE_POS_MAX_IDX:
+                        LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_SLOW;
+                        break;
+                }
+            }
+            else if (filtered_key_trn == COMBO_AUTO_OFF_8HOURS) 
+            {
+                DATAEE_update_param(IDX_PAR_AUTO_OFF_TIME, AUTO_OFF_TABLE_POS_MAX_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                ONOFF_reload();
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_short = 1;
+            }
+            else if (filtered_key_trn == COMBO_AUTO_OFF_30MIN) 
+            {
+                DATAEE_update_param(IDX_PAR_AUTO_OFF_TIME, AUTO_OFF_TABLE_POS_MED_IDX);
+
+                menu_timer = LOAD_MENU_OK_BLINK;
+                LED_ini();
+                ONOFF_reload();
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_long = 1;
+            }
+            
+            if (GET_ext_sw_combo() == NO_ACCESSORIES && GET_milk_menu_sts() == MILK_KEY_SHORT_PRESS && !ACT_SHORT_COFFEE_KEY && !ACT_LONG_COFFEE_KEY)
+            {
+                DATAEE_update_param(IDX_PAR_AUTO_OFF_TIME, AUTO_OFF_TABLE_POS_MIN_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                ONOFF_reload();
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_warm_milk = 1;
+            }
+        break;
+            
+        case COMBOKEY_RQ_EMPTYING:
+            exec_emptying = 1;
+            menu_level = COMBOKEY_COMPLETE;
+        break;
+
+        case COMBOKEY_CHANGE_WAT_HARDNESS:
+
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+            
+            LED_ini();
+            
+            //nessun tasto premuto, mostro il setting attuale
+            if (filtered_key_trn == COMBO_IDLE)
+            {
+                switch (EeUserPar.water_hardness_idx)
+                {
+                    case DESC_TABLE_ALM0_IDX:
+                      LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_SLOW;
+                    break;
+
+                    case DESC_TABLE_ALM1_IDX:
+                        LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_SLOW;
+                    break;
+
+                    case DESC_TABLE_ALM2_IDX:
+                        LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_SLOW;
+                    break;
+
+                    case DESC_TABLE_ALM3_IDX:
+                        LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_SLOW;
+                        LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_SLOW;
+                    break;
+
+                    case DESC_TABLE_ALM4_IDX:
+                        LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_SLOW;
+                        LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_SLOW;
+                    break;
+                }
+            }
+            else if (filtered_key_trn == COMBO_WAT_HARD_L1)
+            {
+                DATAEE_update_param(IDX_PAR_WATER_HARDNESS, DESC_TABLE_ALM1_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_long = 1;
+            }            
+            else if (filtered_key_trn == COMBO_WAT_HARD_L2)
+            {
+                DATAEE_update_param(IDX_PAR_WATER_HARDNESS, DESC_TABLE_ALM2_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_short = 1;
+            }            
+            else if (filtered_key_trn == COMBO_WAT_HARD_L3)
+            {
+                DATAEE_update_param(IDX_PAR_WATER_HARDNESS, DESC_TABLE_ALM3_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_warm_milk = 1;
+                u_keys_mem.s_single_key.mem_cof_long = 1;
+            }            
+            else if (filtered_key_trn == COMBO_WAT_HARD_L4)
+            {
+                DATAEE_update_param(IDX_PAR_WATER_HARDNESS, DESC_TABLE_ALM4_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_long = 1;
+                u_keys_mem.s_single_key.mem_cof_short = 1;
+            }            
+            
+            if (GET_ext_sw_combo() == NO_ACCESSORIES && GET_milk_menu_sts() == MILK_KEY_SHORT_PRESS && !ACT_SHORT_COFFEE_KEY && !ACT_LONG_COFFEE_KEY)
+            {
+                DATAEE_update_param(IDX_PAR_WATER_HARDNESS, DESC_TABLE_ALM0_IDX);
+                LED_ini();
+                menu_timer = LOAD_MENU_OK_BLINK;
+                
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_warm_milk = 1;
+            }
+        break;
+
+        case COMBOKEY_DEFAULT_RESET:
+
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+            
+            //avvenuta pressione tasto latte a conferma dell'azione
+            if (GET_milk_menu_sts() == MILK_KEY_SHORT_PRESS)
+            {
+                EEPROM_set_block_to_default(BLOCK_FACTORY_PARAM);
+                EEPROM_set_block_to_default(BLOCK_USER_PARAM);
+                menu_timer = LOAD_MENU_OK_BLINK;
+
+                menu_level = COMBOKEY_SHOW_OK;
+                u_keys_mem.all_key_memory = 0;
+                u_keys_mem.s_single_key.mem_cof_long = 1;
+                u_keys_mem.s_single_key.mem_cof_short = 1;
+                u_keys_mem.s_single_key.mem_warm_milk = 1;
+            }
+            else
+            {
+                LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_SLOW;
+            }
+        break;
+
+        case COMBOKEY_STAT_MODE:
+            
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+            
+            switch (filtered_key_trn)
+            {
+                case COMBO_STAT_TOT_COFFEE:
+                    tot_coffee = EeStatAbsPar.abs_cnt_long_cof_tot + EeStatAbsPar.abs_cnt_short_cof_tot;
+                    split_number(tot_coffee, &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+
+                case COMBO_STAT_TOT_MILK:
+                    split_number(EeStatAbsPar.abs_cnt_milk_tot, &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+
+                case COMBO_STAT_COF_LIT:
+                    split_number((EeStatAbsPar.abs_water_cof_qty / PULSE_per_LITER_COFFEE), &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+
+                case COMBO_STAT_IFD_LIT:
+                    split_number((EeStatAbsPar.abs_water_cap_qty / PULSE_per_LITER_IFD), &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+
+                case COMBO_STAT_TOT_DESC_OK:
+                    split_number(EeStatAbsPar.abs_cnt_descale_tot, &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+
+                case COMBO_STAT_TOT_DESC_KO:
+                    split_number(EeStatAbsPar.abs_cnt_descale_ko_tot, &pt_numb_elem);
+                    menu_level = COMBOKEY_SHOW_STAT_COUNT;
+                break;
+            }
+        break;
+            
+        case COMBOKEY_SHOW_OK:
+            if (combokey_timer_expired() == 1 || GET_milk_menu_sts() == MILK_KEY_LONG_PRESS)
+                menu_level = COMBOKEY_COMPLETE;
+            
+            if(u_keys_mem.all_key_memory != 0)
+            {
+                if(u_keys_mem.s_single_key.mem_cof_long) LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_FAST;
+                if(u_keys_mem.s_single_key.mem_cof_short)LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_FAST;
+                if(u_keys_mem.s_single_key.mem_warm_milk)LedCfg.status[LED_HOT_MILK] = SET_BLINK_FAST;
+            }
+        break;
+            
+        case COMBOKEY_SHOW_STAT_COUNT:
+            if (vis_count_stat(&pt_numb_elem) == 1)
+                menu_level = COMBOKEY_COMPLETE;
+        break;
+    
+        case COMBOKEY_COMPLETE:
+        break;
+    }
+}
+        
+/*
+ * Semplicemente gestice il timer e genera un ritorno alto allo scadere. 
+ * Fatto per risparmiare qualcosa di flash
+ */
+bit combokey_timer_expired ()
+{
+    if (menu_timer != 0 && GET_Sw100msTIC())
+        menu_timer --;
+    
+    if (menu_timer == 0)
+        return (1);
+    else
+        return (0);
+}
+
+/*
+ * Restituisce la componente richieta del numero dato in ingresso.
+ */
+void split_number (uint32_t value_to_process, s_numb_elem *pt_struct)
+{
+    pt_struct->unit = value_to_process % 10; //<unità
+    pt_struct->dozen =(value_to_process % 100) / 10; //<decine
+    pt_struct->hundres =(value_to_process % 1000) / 100; //<centinaia
+    pt_struct->thousand =(value_to_process % 10000) / 1000; //<migliaia
+    pt_struct->tens_of_thoudsand =(value_to_process / 10000); //<decine di migliaia
+}
+
+/*
+ * si occupa di visualizzare il conteggio di ogni variabile in ingresso.  Resituisce lo stato di avanzamento
+ */
+bit vis_count_stat (s_numb_elem *pt_struct)
+{
+    #define START           0
+    #define UNIT            1
+    #define DOZEN           2
+    #define HUNDRES         3
+    #define THOUSAND        4
+    #define T_O_THOUNSAD    5
+    #define FINIO           6
+
+    static uint8_t show_item;
+    static uint8_t show_timer;
+    
+    LED_ini();
+    
+    if (GET_Sw100msTIC() && show_timer != 0)
+        show_timer --;
+    
+    switch (show_item)
+    {
+        case START:
+            show_timer = (pt_struct ->unit *10);
+            show_item = UNIT;
+            break;
+
+        case UNIT:
+            LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_SLOW;
+
+            if (show_timer == 0)
+            {
+                show_timer = (pt_struct ->dozen *10);
+                show_item = DOZEN;
+            }
+            break;
+
+        case DOZEN:
+            LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_SLOW;
+
+            if (show_timer == 0)
+            {
+                show_timer = (pt_struct ->hundres *10);
+                show_item = HUNDRES;
+            }
+            break;
+
+        case HUNDRES:
+            LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_SLOW;
+
+            if (show_timer == 0)
+            {
+                show_timer = (pt_struct ->thousand *10);
+                show_item = THOUSAND;
+            }
+            break;
+
+        case THOUSAND:
+            LedCfg.status[LED_DESCALE] = SET_BLINK_SLOW;
+
+            if (show_timer == 0)
+            {
+                show_timer = (pt_struct ->tens_of_thoudsand *10);
+                show_item = T_O_THOUNSAD;
+            }
+            break;
+
+        case T_O_THOUNSAD:
+            LedCfg.status[LED_CLEAN] = SET_BLINK_SLOW;        
+
+            if (show_timer == 0)
+                show_item = FINIO;
+            break;
+
+        case FINIO:
+            show_item = START;
+            break;
+    }
+    
+    if (show_item != FINIO)
+        return (0);
+    else
+        return (1);
+}
+

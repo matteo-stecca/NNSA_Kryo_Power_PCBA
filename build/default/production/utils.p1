@@ -1,0 +1,104 @@
+Version 3.2 HI-TECH Software Intermediate Code
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;utils.h: 11: void util_memset(char *s, const char val, int len);
+[; ;utils.h: 12: void util_memcopy ( char *buf1, char *buf2, const int len );
+"4 utils.c
+[v _util_memset `(v ~T0 @X0 1 ef3`*uc`Cuc`i ]
+"5
+{
+[; ;utils.c: 4: void util_memset(char *s, const char val, int len)
+[; ;utils.c: 5: {
+[e :U _util_memset ]
+"4
+[v _s `*uc ~T0 @X0 1 r1 ]
+[v _val `Cuc ~T0 @X0 1 r2 ]
+[v _len `i ~T0 @X0 1 r3 ]
+"5
+[f ]
+[; ;utils.c: 6: while(len--) {
+"6
+[e $U 2  ]
+[e :U 3 ]
+{
+[; ;utils.c: 7: *s = val;
+"7
+[e = *U _s _val ]
+[; ;utils.c: 8: s++;
+"8
+[e ++ _s * -> -> 1 `i `x -> -> # *U _s `i `x ]
+"9
+}
+[e :U 2 ]
+"6
+[e $ != -- _len -> 1 `i -> 0 `i 3  ]
+[e :U 4 ]
+[; ;utils.c: 9: }
+[; ;utils.c: 10: }
+"10
+[e :UE 1 ]
+}
+"12
+[v _util_memcopy `(v ~T0 @X0 1 ef3`*uc`*uc`Ci ]
+"13
+{
+[; ;utils.c: 12: void util_memcopy ( char *buf1, char *buf2, const int len )
+[; ;utils.c: 13: {
+[e :U _util_memcopy ]
+"12
+[v _buf1 `*uc ~T0 @X0 1 r1 ]
+[v _buf2 `*uc ~T0 @X0 1 r2 ]
+[v _len `Ci ~T0 @X0 1 r3 ]
+"13
+[f ]
+[; ;utils.c: 14: for (int cnt = 0; cnt < len; cnt++) {
+"14
+{
+[v _cnt `i ~T0 @X0 1 a ]
+[e = _cnt -> 0 `i ]
+[e $ < _cnt _len 6  ]
+[e $U 7  ]
+[e :U 6 ]
+{
+[; ;utils.c: 16: buf1[cnt] = buf2[cnt];
+"16
+[e = *U + _buf1 * -> _cnt `x -> -> # *U _buf1 `i `x *U + _buf2 * -> _cnt `x -> -> # *U _buf2 `i `x ]
+"17
+}
+"14
+[e ++ _cnt -> 1 `i ]
+[e $ < _cnt _len 6  ]
+[e :U 7 ]
+"17
+}
+[; ;utils.c: 17: }
+[; ;utils.c: 19: }
+"19
+[e :UE 5 ]
+}

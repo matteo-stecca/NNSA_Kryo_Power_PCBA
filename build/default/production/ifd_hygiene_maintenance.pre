@@ -1,0 +1,418 @@
+
+# 1 "ifd_hygiene_maintenance.c"
+
+# 13 "C:\Program Files (x86)\Microchip\xc8\v1.45\include\stdint.h"
+typedef signed char int8_t;
+
+# 20
+typedef signed int int16_t;
+
+# 28
+typedef signed short long int int24_t;
+
+# 36
+typedef signed long int int32_t;
+
+# 43
+typedef unsigned char uint8_t;
+
+# 49
+typedef unsigned int uint16_t;
+
+# 56
+typedef unsigned short long int uint24_t;
+
+# 63
+typedef unsigned long int uint32_t;
+
+# 71
+typedef signed char int_least8_t;
+
+# 78
+typedef signed int int_least16_t;
+
+# 90
+typedef signed short long int int_least24_t;
+
+# 98
+typedef signed long int int_least32_t;
+
+# 105
+typedef unsigned char uint_least8_t;
+
+# 111
+typedef unsigned int uint_least16_t;
+
+# 121
+typedef unsigned short long int uint_least24_t;
+
+# 128
+typedef unsigned long int uint_least32_t;
+
+# 137
+typedef signed char int_fast8_t;
+
+# 144
+typedef signed int int_fast16_t;
+
+# 156
+typedef signed short long int int_fast24_t;
+
+# 164
+typedef signed long int int_fast32_t;
+
+# 171
+typedef unsigned char uint_fast8_t;
+
+# 177
+typedef unsigned int uint_fast16_t;
+
+# 187
+typedef unsigned short long int uint_fast24_t;
+
+# 194
+typedef unsigned long int uint_fast32_t;
+
+# 200
+typedef int32_t intmax_t;
+
+
+
+
+typedef uint32_t uintmax_t;
+
+
+
+
+typedef int16_t intptr_t;
+
+
+
+
+typedef uint16_t uintptr_t;
+
+# 36 "ifd_hygiene_maintenance.h"
+void START_hygiene_maintenance ();
+
+# 43
+void CLEAR_hygiene_maintenance ();
+
+# 51
+uint8_t GET_hygiene_maintenance_sts();
+
+typedef enum
+{
+IFD_HYGIENE_GO = 0,
+IFD_HYGIENE_NOGO,
+
+IFD_HYGIENE_LAST,
+}e_hyg_sts;
+
+# 66
+void FORCE_hygiene_maintenance();
+
+# 74
+void IFD_hygiene_maintenance_run();
+
+# 82
+uint8_t MANTENANCE_msg_get_phase();
+typedef enum
+{
+MANTENANCE_MSG_NOT_COMPLETE = 0,
+MANTENANCE_MSG_COMPLETE,
+MANTENANCE_MSG_LAST,
+}e_maintenance_msg_get;
+
+# 97
+void INCREASE_hygiene_counter ();
+
+# 107
+void MAINTENANCE_msg_run();
+
+# 49 "system_tic.h"
+void SYSTEM_TIC_ini();
+void SYSTEM_TIC_run();
+
+void SET_master10msTic();
+
+uint8_t GET_Sw10msTIC();
+uint8_t GET_Sw100msTIC();
+uint8_t GET_Sw200msTIC();
+uint8_t GET_Sw500msTIC();
+uint8_t GET_Sw1sTIC();
+
+uint8_t GET_system_init_done();
+
+# 11 "Input_filtering.h"
+void input_filtering (void);
+void RST_key_status();
+
+
+union byte_split
+{
+unsigned char entire_byte;
+
+struct s_bit
+{
+unsigned char bit_member0:1;
+unsigned char bit_member1:1;
+unsigned char bit_member2:1;
+unsigned char bit_member3:1;
+unsigned char bit_member4:1;
+unsigned char bit_member5:1;
+unsigned char bit_member6:1;
+unsigned char bit_member7:1;
+}s_bit;
+};
+
+
+
+extern union byte_split actual_keys;
+
+# 51
+extern union byte_split Transition_keys;
+
+# 68
+extern union byte_split Prg_keys;
+
+# 113
+uint8_t GET_ext_sw_combo();
+
+typedef enum
+{
+IFD_CARAFE = 0,
+DESC_WATER_PIPE,
+NO_ACCESSORIES,
+
+LAST_COMBO
+}e_get_ext_sw_combo;
+
+# 22 "led_cfg.h"
+void LED_ini();
+void LED_run();
+
+void LED_cler_cfg();
+
+typedef enum
+{
+SET_OFF = 0,
+SET_ON,
+SET_BLINK_SLOW,
+SET_BLINK_FAST,
+SET_FADE,
+SET_HALF_LIGHT,
+SET_BLINK_05HZ,
+SET_BLINK_025HZ,
+
+STATUS_LAST_ITEM
+}e_status;
+
+
+typedef enum
+{
+LED_SHORT_COFFEE = 0,
+LED_ESPRESSO_COFFEE,
+LED_LONG_COFFEE,
+LED_MILK,
+LED_DESCALE,
+LED_CLEAN,
+LED_CAPPUCCINO,
+
+LED_NUMBER
+}e_led_list;
+
+
+
+typedef struct
+{
+uint8_t status[LED_NUMBER];
+}s_led_property;
+
+extern s_led_property LedCfg;
+
+
+uint16_t get_led_cfg ();
+
+# 2 "Debug.h"
+extern unsigned char char_var_dbg1;
+extern unsigned char char_var_dbg2;
+extern unsigned char char_var_dbg3;
+extern unsigned char char_var_dbg4;
+extern unsigned int int_var_dbg;
+extern unsigned int int_var_dbg1;
+extern unsigned int int_var_dbg2;
+extern unsigned long long_var_dbg1;
+extern unsigned long long_var_dbg2;
+extern unsigned long long_var_dbg3;
+
+# 16 "CLEAN_led_mng.h"
+void CLEAN_led_ini();
+
+
+
+
+void CLEAN_set_led_phase (uint8_t led_phase);
+typedef enum
+{
+CLEAN_LED_IDLE = 0,
+CLEAN_LED_RQST_EXEC_RINSE,
+CLEAN_LED_RINSE_ONGOING,
+CLEAN_LED_RQST_DISMANTLE,
+CLEAN_LED_IFD_BLOCKED,
+
+CLEAN_LED_PHASE_LAST,
+}e_clean_led_phase;
+
+
+
+uint8_t CLEAN_get_led_phase();
+
+void CLEAN_led_run();
+
+void CLEAN_led_on_rqst();
+
+# 18 "ifd_hygiene_maintenance.c"
+static uint8_t enable_hygiene_maintenance;
+static uint8_t hygiene_sequence;
+static uint8_t hygiene_block_sts;
+static uint8_t maintenance_msg_sts;
+static uint8_t force_sudden_block;
+static uint8_t max_ifd_disp_counter;
+
+# 30
+void START_hygiene_maintenance ()
+{
+enable_hygiene_maintenance = 1;
+}
+
+# 40
+void CLEAR_hygiene_maintenance ()
+{
+hygiene_sequence = 0;
+}
+
+# 51
+void FORCE_hygiene_maintenance()
+{
+force_sudden_block = 1;
+}
+
+# 62
+void INCREASE_hygiene_counter ()
+{
+if (max_ifd_disp_counter < 5)
+max_ifd_disp_counter ++;
+}
+
+# 75
+uint8_t GET_hygiene_maintenance_sts()
+{
+return(hygiene_block_sts);
+}
+
+# 85
+void IFD_hygiene_maintenance_run()
+{
+
+# 93
+static uint16_t hygiene_ifd_block_timer;
+static uint16_t ifd_reset_block_timer;
+
+
+if (IFD_CARAFE == GET_ext_sw_combo())
+{
+
+if (enable_hygiene_maintenance)
+{
+switch (hygiene_sequence)
+{
+case 0:
+hygiene_block_sts = IFD_HYGIENE_GO;
+hygiene_ifd_block_timer = 18000;
+hygiene_sequence = 1;
+break;
+
+case 1:
+if (hygiene_ifd_block_timer != 0 && GET_Sw100msTIC())
+hygiene_ifd_block_timer --;
+
+if (hygiene_ifd_block_timer == 0 || force_sudden_block || max_ifd_disp_counter == 5)
+hygiene_sequence = 2;
+break;
+
+case 2:
+hygiene_block_sts = IFD_HYGIENE_NOGO;
+ifd_reset_block_timer = 50;
+break;
+
+default:
+hygiene_sequence = 0;
+break;
+}
+}
+else
+{
+hygiene_sequence = 0;
+hygiene_block_sts = IFD_HYGIENE_GO;
+force_sudden_block = 0;
+max_ifd_disp_counter = 0;
+}
+}
+
+else
+{
+if (ifd_reset_block_timer != 0 && GET_Sw100msTIC())
+ifd_reset_block_timer --;
+
+if (ifd_reset_block_timer == 0)
+{
+hygiene_sequence = 0;
+hygiene_block_sts = IFD_HYGIENE_GO;
+force_sudden_block = 0;
+enable_hygiene_maintenance = 0;
+max_ifd_disp_counter = 0;
+}
+}
+}
+
+# 165
+uint8_t MANTENANCE_msg_get_phase()
+{
+return (maintenance_msg_sts);
+}
+
+# 175
+void MAINTENANCE_msg_run()
+{
+
+
+
+static uint8_t clean_blink_array[20]= {1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0};
+static uint8_t clean_blink_phase_timer = 12;
+static uint8_t array_idx = 0;
+
+LED_cler_cfg();
+
+if (clean_blink_phase_timer != 0 && GET_Sw10msTIC())
+clean_blink_phase_timer --;
+
+LedCfg.status[LED_CLEAN] = clean_blink_array[array_idx];
+
+maintenance_msg_sts = MANTENANCE_MSG_NOT_COMPLETE;
+
+if (clean_blink_phase_timer == 0)
+{
+if (array_idx < 20)
+{
+array_idx ++;
+clean_blink_phase_timer = 12;
+}
+
+if (array_idx == 20)
+{
+maintenance_msg_sts = MANTENANCE_MSG_COMPLETE;
+array_idx = 0;
+clean_blink_phase_timer = 12;
+}
+}
+}

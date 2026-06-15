@@ -1,0 +1,425 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"17 beverage_preselection.c
+[s S7 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S7 . short_cof long_cof milk ]
+"13
+[u S6 `uc 1 `S7 1 ]
+[n S6 . all_beverages s_presel ]
+"47
+[c E33 0 1 2 .. ]
+[n E33 . MODE_NONE MODE_ALL_BEVERAGE MODE_LAST  ]
+"19 Input_filtering.h
+[s S2 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S2 s_bit bit_member0 bit_member1 bit_member2 bit_member3 bit_member4 bit_member5 bit_member6 bit_member7 ]
+"15
+[u S1 `uc 1 `S2 1 ]
+[n S1 byte_split entire_byte s_bit ]
+"51
+[v _Transition_keys `S1 ~T0 @X0 0 e ]
+"20 click_clack_sound_mng.h
+[v _CLICK_CLACK_SOUND_rq_exec `(v ~T0 @X0 0 ef ]
+"26
+[v _CLICK_CLACK_SOUND_get_status `(b ~T0 @X0 0 ef ]
+"61 beverage_preselection.c
+[c E76 0 1 2 .. ]
+[n E76 . CLICK_CLACK_COMPLETE CLICK_CLACK_ONGOING CLICK_CLACK_LAST  ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;beverage_preselection.h: 18: void PRESELECTION_beverage_ini ();
+[; ;beverage_preselection.h: 19: void PRESELECTION_beverage_run ();
+[; ;beverage_preselection.h: 22: void PRESELECTION_beverage_enable (uint8_t mode);
+[; ;beverage_preselection.h: 23: typedef enum
+[; ;beverage_preselection.h: 24: {
+[; ;beverage_preselection.h: 25: MODE_NONE = 0,
+[; ;beverage_preselection.h: 26: MODE_ALL_BEVERAGE,
+[; ;beverage_preselection.h: 29: MODE_LAST
+[; ;beverage_preselection.h: 30: }e_presel_mode;
+[; ;beverage_preselection.h: 34: uint8_t PRESELECTION_beverage_get_rq();
+[; ;beverage_preselection.h: 35: typedef enum
+[; ;beverage_preselection.h: 36: {
+[; ;beverage_preselection.h: 37: PRESEL_BEV_NONE =0,
+[; ;beverage_preselection.h: 38: PRESEL_BEV_SHORT_COF,
+[; ;beverage_preselection.h: 39: PRESEL_BEV_LONG_COF,
+[; ;beverage_preselection.h: 40: PRESEL_NOT_VALID,
+[; ;beverage_preselection.h: 41: PRESEL_BEV_WARM_MILK,
+[; ;beverage_preselection.h: 43: PRESEL_BEV_LAST
+[; ;beverage_preselection.h: 45: }e_bev_presel;
+[; ;Input_filtering.h: 11: void input_filtering (void);
+[; ;Input_filtering.h: 12: void RST_key_status();
+[; ;Input_filtering.h: 15: union byte_split
+[; ;Input_filtering.h: 16: {
+[; ;Input_filtering.h: 17: unsigned char entire_byte;
+[; ;Input_filtering.h: 19: struct s_bit
+[; ;Input_filtering.h: 20: {
+[; ;Input_filtering.h: 21: unsigned char bit_member0:1;
+[; ;Input_filtering.h: 22: unsigned char bit_member1:1;
+[; ;Input_filtering.h: 23: unsigned char bit_member2:1;
+[; ;Input_filtering.h: 24: unsigned char bit_member3:1;
+[; ;Input_filtering.h: 25: unsigned char bit_member4:1;
+[; ;Input_filtering.h: 26: unsigned char bit_member5:1;
+[; ;Input_filtering.h: 27: unsigned char bit_member6:1;
+[; ;Input_filtering.h: 28: unsigned char bit_member7:1;
+[; ;Input_filtering.h: 29: }s_bit;
+[; ;Input_filtering.h: 30: };
+[; ;Input_filtering.h: 34: extern union byte_split actual_keys;
+[; ;Input_filtering.h: 51: extern union byte_split Transition_keys;
+[; ;Input_filtering.h: 68: extern union byte_split Prg_keys;
+[; ;Input_filtering.h: 113: uint8_t GET_ext_sw_combo();
+[; ;Input_filtering.h: 115: typedef enum
+[; ;Input_filtering.h: 116: {
+[; ;Input_filtering.h: 117: IFD_CARAFE = 0,
+[; ;Input_filtering.h: 118: DESC_WATER_PIPE,
+[; ;Input_filtering.h: 119: NO_ACCESSORIES,
+[; ;Input_filtering.h: 121: LAST_COMBO
+[; ;Input_filtering.h: 122: }e_get_ext_sw_combo;
+[; ;click_clack_sound_mng.h: 17: void CLICK_CLACK_SOUND_ini();
+[; ;click_clack_sound_mng.h: 20: void CLICK_CLACK_SOUND_rq_exec();
+[; ;click_clack_sound_mng.h: 23: void CLICK_CLACK_SOUND_run();
+[; ;click_clack_sound_mng.h: 26: bit CLICK_CLACK_SOUND_get_status();
+[; ;click_clack_sound_mng.h: 27: typedef enum
+[; ;click_clack_sound_mng.h: 28: {
+[; ;click_clack_sound_mng.h: 29: CLICK_CLACK_COMPLETE = 0,
+[; ;click_clack_sound_mng.h: 30: CLICK_CLACK_ONGOING,
+[; ;click_clack_sound_mng.h: 32: CLICK_CLACK_LAST,
+[; ;click_clack_sound_mng.h: 33: };
+[; ;communication.h: 24: void InitComm( void );
+[; ;communication.h: 25: void ProcessDisplayMessages( void );
+[; ;communication.h: 34: typedef struct
+[; ;communication.h: 35: {
+[; ;communication.h: 36: uint8_t dy_key_status;
+[; ;communication.h: 37: uint8_t dy_sw_version;
+[; ;communication.h: 38: uint8_t dy_sw_build;
+[; ;communication.h: 39: uint16_t dy_ir_rx1_on_adc;
+[; ;communication.h: 40: uint16_t dy_ir_rx1_off_adc;
+[; ;communication.h: 41: uint16_t dy_ir_rx2_on_adc;
+[; ;communication.h: 42: uint16_t dy_ir_rx2_off_adc;
+[; ;communication.h: 43: }t_spi_rx_buff;
+[; ;communication.h: 46: typedef struct
+[; ;communication.h: 47: {
+[; ;communication.h: 48: uint16_t rq_dy_led_cfg;
+[; ;communication.h: 49: uint8_t rq_dy_ir_rx_enable;
+[; ;communication.h: 50: uint8_t rq_dy_ir_tx_period_ms;
+[; ;communication.h: 51: uint8_t rq_dy_ir_tx_on_time_us;
+[; ;communication.h: 52: }t_spi_tx_buff;
+[; ;communication.h: 55: extern t_spi_rx_buff SpiRxBuff;
+[; ;communication.h: 56: extern t_spi_tx_buff SpiTxBuff;
+[; ;communication.h: 59: uint8_t COMMUNICATION_get_alm();
+[; ;mls_manager.h: 18: void MLS_ini ();
+[; ;mls_manager.h: 19: void MLS_run ();
+[; ;mls_manager.h: 23: void MLS_adc_force_update(void);
+[; ;mls_manager.h: 25: void MLS_enable();
+[; ;mls_manager.h: 26: void MSL_disable();
+[; ;mls_manager.h: 28: void MLS_uart_force_enable(uint8_t mls_set_status);
+[; ;mls_manager.h: 29: typedef enum
+[; ;mls_manager.h: 30: {
+[; ;mls_manager.h: 31: MLS_UART_FORCE_OFF = 0,
+[; ;mls_manager.h: 32: MLS_UART_FORCE_ON,
+[; ;mls_manager.h: 34: MLS_UART_LAST,
+[; ;mls_manager.h: 35: }e_mls_uart_forcing;
+[; ;mls_manager.h: 37: uint8_t MLS_get_status();
+[; ;mls_manager.h: 38: typedef enum
+[; ;mls_manager.h: 39: {
+[; ;mls_manager.h: 40: MILK_EMPTY = 1,
+[; ;mls_manager.h: 41: MILK_FULL,
+[; ;mls_manager.h: 42: MILK_LOW_LEVEL,
+[; ;mls_manager.h: 44: MILK_LAST_ITEM,
+[; ;mls_manager.h: 45: }e_milk_status;
+[; ;milk_fnct_V2.h: 16: void MILK_fnct_ini();
+[; ;milk_fnct_V2.h: 20: typedef struct
+[; ;milk_fnct_V2.h: 21: {
+[; ;milk_fnct_V2.h: 22: uint8_t bev_id;
+[; ;milk_fnct_V2.h: 23: uint8_t ifd_mode;
+[; ;milk_fnct_V2.h: 24: uint8_t switch_enable;
+[; ;milk_fnct_V2.h: 25: uint16_t ifd_wat_qty;
+[; ;milk_fnct_V2.h: 26: uint16_t ifd_foam_time;
+[; ;milk_fnct_V2.h: 27: uint16_t ifd_milk_time;
+[; ;milk_fnct_V2.h: 28: }s_milk_parameters;
+[; ;milk_fnct_V2.h: 30: extern s_milk_parameters MilkParamters;
+[; ;milk_fnct_V2.h: 32: typedef enum
+[; ;milk_fnct_V2.h: 33: {
+[; ;milk_fnct_V2.h: 34: IFD_MODE_STRAIGHT = 0,
+[; ;milk_fnct_V2.h: 35: IFD_MODE_REVERSE,
+[; ;milk_fnct_V2.h: 37: IFD_MODE_LAST,
+[; ;milk_fnct_V2.h: 38: }e_ifd_mode;
+[; ;milk_fnct_V2.h: 40: typedef enum
+[; ;milk_fnct_V2.h: 41: {
+[; ;milk_fnct_V2.h: 42: IFD_SWITCH_NOT_ENABLE =0,
+[; ;milk_fnct_V2.h: 43: IFD_SWITCH_ENABLE,
+[; ;milk_fnct_V2.h: 45: IFD_SWITCH_LAST,
+[; ;milk_fnct_V2.h: 46: }e_switch_enable;
+[; ;milk_fnct_V2.h: 49: void MILK_fnct(void);
+[; ;milk_fnct_V2.h: 52: uint8_t MILK_get_status();
+[; ;milk_fnct_V2.h: 53: typedef enum
+[; ;milk_fnct_V2.h: 54: {
+[; ;milk_fnct_V2.h: 55: MILK_CHECK_FOR_ALM = 0,
+[; ;milk_fnct_V2.h: 56: MILK_RECOVERY_ALM,
+[; ;milk_fnct_V2.h: 57: MILK_UNLOAD_PRESSURE,
+[; ;milk_fnct_V2.h: 58: MILK_PREHEAT_STEAMER,
+[; ;milk_fnct_V2.h: 59: MILK_PRIMING,
+[; ;milk_fnct_V2.h: 60: MILK_DISPENSE_MILK,
+[; ;milk_fnct_V2.h: 61: MILK_PROG_WAIT_PHASE1,
+[; ;milk_fnct_V2.h: 62: MILK_SWITCH,
+[; ;milk_fnct_V2.h: 63: MILK_PREHEAT_STEAMER_2,
+[; ;milk_fnct_V2.h: 64: MILK_PRIMING_2,
+[; ;milk_fnct_V2.h: 65: MILK_DISPENSE_FOAM,
+[; ;milk_fnct_V2.h: 66: MILK_PROG_WAIT_PHASE2,
+[; ;milk_fnct_V2.h: 67: MILK_COOLING,
+[; ;milk_fnct_V2.h: 68: MILK_COFFEE_DISP,
+[; ;milk_fnct_V2.h: 69: MILK_COFFEE_PROG_QTY,
+[; ;milk_fnct_V2.h: 70: MILK_FORCE_COOLING,
+[; ;milk_fnct_V2.h: 71: MILK_COFFEE_STOP,
+[; ;milk_fnct_V2.h: 72: MILK_SHOW_ERROR,
+[; ;milk_fnct_V2.h: 73: MILK_WAIT_BEFORE_OK,
+[; ;milk_fnct_V2.h: 74: MILK_SHOW_PROG_OK,
+[; ;milk_fnct_V2.h: 75: MILK_SHOW_DESCALE_BLOCK,
+[; ;milk_fnct_V2.h: 76: MILK_PREPARE_TO_EXIT,
+[; ;milk_fnct_V2.h: 77: MILK_COMPLETE,
+[; ;milk_fnct_V2.h: 79: LAST_MILK_STATUS,
+[; ;milk_fnct_V2.h: 80: }e_milk_status;
+[; ;milk_fnct_V2.h: 87: uint8_t MILK_get_prg_exit_status();
+[; ;milk_fnct_V2.h: 88: typedef enum
+[; ;milk_fnct_V2.h: 89: {
+[; ;milk_fnct_V2.h: 90: PRG_EXIT_STATUS_OK = 0,
+[; ;milk_fnct_V2.h: 91: PRG_EXIT_STATUS_KO,
+[; ;milk_fnct_V2.h: 93: PRG_EXTI_STATSU_LAST,
+[; ;milk_fnct_V2.h: 94: }e_prg_exit_status;
+"22 beverage_preselection.c
+[v _u_presel `S6 ~T0 @X0 1 e ]
+[; ;beverage_preselection.c: 12: union
+[; ;beverage_preselection.c: 13: {
+[; ;beverage_preselection.c: 14: uint8_t all_beverages;
+[; ;beverage_preselection.c: 16: struct
+[; ;beverage_preselection.c: 17: {
+[; ;beverage_preselection.c: 18: uint8_t short_cof:1;
+[; ;beverage_preselection.c: 19: uint8_t long_cof:1;
+[; ;beverage_preselection.c: 20: uint8_t milk:1;
+[; ;beverage_preselection.c: 21: }s_presel;
+[; ;beverage_preselection.c: 22: }u_presel;
+"24
+[v _preselection_mode `uc ~T0 @X0 1 e ]
+[; ;beverage_preselection.c: 24: uint8_t preselection_mode;
+"26
+[v _PRESELECTION_beverage_ini `(v ~T0 @X0 1 ef ]
+"27
+{
+[; ;beverage_preselection.c: 26: void PRESELECTION_beverage_ini ()
+[; ;beverage_preselection.c: 27: {
+[e :U _PRESELECTION_beverage_ini ]
+[f ]
+[; ;beverage_preselection.c: 28: preselection_mode = 0;
+"28
+[e = _preselection_mode -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 29: u_presel.all_beverages = 0;
+"29
+[e = . _u_presel 0 -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 30: }
+"30
+[e :UE 8 ]
+}
+"36
+[v _PRESELECTION_beverage_enable `(v ~T0 @X0 1 ef1`uc ]
+"37
+{
+[; ;beverage_preselection.c: 36: void PRESELECTION_beverage_enable (uint8_t mode)
+[; ;beverage_preselection.c: 37: {
+[e :U _PRESELECTION_beverage_enable ]
+"36
+[v _mode `uc ~T0 @X0 1 r1 ]
+"37
+[f ]
+[; ;beverage_preselection.c: 38: preselection_mode = mode;
+"38
+[e = _preselection_mode _mode ]
+[; ;beverage_preselection.c: 39: }
+"39
+[e :UE 9 ]
+}
+"45
+[v _PRESELECTION_beverage_run `(v ~T0 @X0 1 ef ]
+"46
+{
+[; ;beverage_preselection.c: 45: void PRESELECTION_beverage_run ()
+[; ;beverage_preselection.c: 46: {
+[e :U _PRESELECTION_beverage_run ]
+[f ]
+[; ;beverage_preselection.c: 47: if (preselection_mode == MODE_ALL_BEVERAGE)
+"47
+[e $ ! == -> _preselection_mode `i -> . `E33 1 `i 11  ]
+[; ;beverage_preselection.c: 48: {
+"48
+{
+[; ;beverage_preselection.c: 49: if (Transition_keys.s_bit.bit_member0)
+"49
+[e $ ! != -> . . _Transition_keys 1 0 `i -> -> -> 0 `i `uc `i 12  ]
+[; ;beverage_preselection.c: 50: {
+"50
+{
+[; ;beverage_preselection.c: 51: if (!u_presel.s_presel.short_cof)
+"51
+[e $ ! ! != -> . . _u_presel 1 0 `i -> -> -> 0 `i `uc `i 13  ]
+[; ;beverage_preselection.c: 52: {
+"52
+{
+[; ;beverage_preselection.c: 53: CLICK_CLACK_SOUND_rq_exec();
+"53
+[e ( _CLICK_CLACK_SOUND_rq_exec ..  ]
+[; ;beverage_preselection.c: 55: u_presel.s_presel.short_cof = 1;
+"55
+[e = . . _u_presel 1 0 -> -> 1 `i `uc ]
+[; ;beverage_preselection.c: 56: u_presel.s_presel.long_cof = 0;
+"56
+[e = . . _u_presel 1 1 -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 57: u_presel.s_presel.milk = 0;
+"57
+[e = . . _u_presel 1 2 -> -> 0 `i `uc ]
+"58
+}
+[; ;beverage_preselection.c: 58: }
+[e $U 14  ]
+"59
+[e :U 13 ]
+[; ;beverage_preselection.c: 59: else
+[; ;beverage_preselection.c: 60: {
+"60
+{
+[; ;beverage_preselection.c: 61: if(CLICK_CLACK_SOUND_get_status() == CLICK_CLACK_COMPLETE)
+"61
+[e $ ! == -> ( _CLICK_CLACK_SOUND_get_status ..  `i -> . `E76 0 `i 15  ]
+[; ;beverage_preselection.c: 62: CLICK_CLACK_SOUND_rq_exec();
+"62
+[e ( _CLICK_CLACK_SOUND_rq_exec ..  ]
+[e :U 15 ]
+[; ;beverage_preselection.c: 64: u_presel.s_presel.short_cof = 0;
+"64
+[e = . . _u_presel 1 0 -> -> 0 `i `uc ]
+"65
+}
+[e :U 14 ]
+"67
+}
+[; ;beverage_preselection.c: 65: }
+[; ;beverage_preselection.c: 67: }
+[e $U 16  ]
+"68
+[e :U 12 ]
+[; ;beverage_preselection.c: 68: else if (Transition_keys.s_bit.bit_member1)
+[e $ ! != -> . . _Transition_keys 1 1 `i -> -> -> 0 `i `uc `i 17  ]
+[; ;beverage_preselection.c: 69: {
+"69
+{
+[; ;beverage_preselection.c: 70: if (!u_presel.s_presel.long_cof)
+"70
+[e $ ! ! != -> . . _u_presel 1 1 `i -> -> -> 0 `i `uc `i 18  ]
+[; ;beverage_preselection.c: 71: {
+"71
+{
+[; ;beverage_preselection.c: 72: CLICK_CLACK_SOUND_rq_exec();
+"72
+[e ( _CLICK_CLACK_SOUND_rq_exec ..  ]
+[; ;beverage_preselection.c: 74: u_presel.s_presel.long_cof = 1;
+"74
+[e = . . _u_presel 1 1 -> -> 1 `i `uc ]
+[; ;beverage_preselection.c: 75: u_presel.s_presel.short_cof = 0;
+"75
+[e = . . _u_presel 1 0 -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 76: u_presel.s_presel.milk = 0;
+"76
+[e = . . _u_presel 1 2 -> -> 0 `i `uc ]
+"77
+}
+[; ;beverage_preselection.c: 77: }
+[e $U 19  ]
+"78
+[e :U 18 ]
+[; ;beverage_preselection.c: 78: else
+[; ;beverage_preselection.c: 79: {
+"79
+{
+[; ;beverage_preselection.c: 80: if(CLICK_CLACK_SOUND_get_status() == CLICK_CLACK_COMPLETE)
+"80
+[e $ ! == -> ( _CLICK_CLACK_SOUND_get_status ..  `i -> . `E76 0 `i 20  ]
+[; ;beverage_preselection.c: 81: CLICK_CLACK_SOUND_rq_exec();
+"81
+[e ( _CLICK_CLACK_SOUND_rq_exec ..  ]
+[e :U 20 ]
+[; ;beverage_preselection.c: 83: u_presel.s_presel.long_cof = 0;
+"83
+[e = . . _u_presel 1 1 -> -> 0 `i `uc ]
+"84
+}
+[e :U 19 ]
+"85
+}
+[e :U 17 ]
+"105
+[e :U 16 ]
+}
+[; ;beverage_preselection.c: 84: }
+[; ;beverage_preselection.c: 85: }
+[; ;beverage_preselection.c: 105: }
+[e $U 21  ]
+"128
+[e :U 11 ]
+[; ;beverage_preselection.c: 128: else
+[; ;beverage_preselection.c: 129: {
+"129
+{
+[; ;beverage_preselection.c: 130: u_presel.s_presel.short_cof = 0;
+"130
+[e = . . _u_presel 1 0 -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 131: u_presel.s_presel.long_cof = 0;
+"131
+[e = . . _u_presel 1 1 -> -> 0 `i `uc ]
+[; ;beverage_preselection.c: 132: u_presel.s_presel.milk = 0;
+"132
+[e = . . _u_presel 1 2 -> -> 0 `i `uc ]
+"133
+}
+[e :U 21 ]
+[; ;beverage_preselection.c: 133: }
+[; ;beverage_preselection.c: 134: }
+"134
+[e :UE 10 ]
+}
+"139
+[v _PRESELECTION_beverage_get_rq `(uc ~T0 @X0 1 ef ]
+"140
+{
+[; ;beverage_preselection.c: 139: uint8_t PRESELECTION_beverage_get_rq()
+[; ;beverage_preselection.c: 140: {
+[e :U _PRESELECTION_beverage_get_rq ]
+[f ]
+[; ;beverage_preselection.c: 141: return (u_presel.all_beverages);
+"141
+[e ) . _u_presel 0 ]
+[e $UE 22  ]
+[; ;beverage_preselection.c: 142: }
+"142
+[e :UE 22 ]
+}

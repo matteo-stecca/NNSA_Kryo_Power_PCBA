@@ -1,0 +1,22 @@
+ build/default/production/ALARM_mng.d  \
+ build/default/production/ALARM_mng.p1:  \
+ ALARM_mng.c  \
+mcc_generated_files/fvr.h  \
+ZERO_crossing.h  \
+mcc_generated_files/cmp2.h  \
+ALARM_mng.h  \
+mcc_generated_files/mcc.h  \
+communication.h  \
+mcc_generated_files/eusart1.h  \
+Descale_fnct.h  \
+mcc_generated_files/device_config.h  \
+thermoblock_mng.h  \
+flowmeter_mng.h  \
+system_tic.h  \
+steamer_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+mcc_generated_files/pin_manager.h  \
+mcc_generated_files/adcc.h 

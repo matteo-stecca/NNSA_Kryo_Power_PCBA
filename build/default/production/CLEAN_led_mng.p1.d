@@ -1,0 +1,23 @@
+ build/default/production/CLEAN_led_mng.d  \
+ build/default/production/CLEAN_led_mng.p1:  \
+ CLEAN_led_mng.c  \
+mcc_generated_files/fvr.h  \
+CLEAN_led_mng.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+mls_manager.h  \
+communication.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+ifd_hygiene_maintenance.h  \
+led_cfg.h  \
+system_tic.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+mcc_generated_files/adcc.h 

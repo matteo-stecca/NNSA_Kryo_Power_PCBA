@@ -1,0 +1,26 @@
+
+# 1 "Debug.c"
+
+# 2 "Debug.h"
+extern unsigned char char_var_dbg1;
+extern unsigned char char_var_dbg2;
+extern unsigned char char_var_dbg3;
+extern unsigned char char_var_dbg4;
+extern unsigned int int_var_dbg;
+extern unsigned int int_var_dbg1;
+extern unsigned int int_var_dbg2;
+extern unsigned long long_var_dbg1;
+extern unsigned long long_var_dbg2;
+extern unsigned long long_var_dbg3;
+
+# 13 "Debug.c"
+unsigned char char_var_dbg1;
+unsigned char char_var_dbg2;
+unsigned char char_var_dbg3;
+unsigned char char_var_dbg4;
+unsigned int int_var_dbg;
+unsigned int int_var_dbg1;
+unsigned int int_var_dbg2;
+unsigned long long_var_dbg1;
+unsigned long long_var_dbg2;
+unsigned long long_var_dbg3;

@@ -1,0 +1,21 @@
+ build/default/production/system_power_ranking.d  \
+ build/default/production/system_power_ranking.p1:  \
+ system_power_ranking.c  \
+mcc_generated_files/fvr.h  \
+ZERO_crossing.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+system_power_ranking.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+machine_status.h  \
+system_tic.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+mcc_generated_files/adcc.h 

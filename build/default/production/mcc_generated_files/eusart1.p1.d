@@ -1,0 +1,34 @@
+ build/default/production/mcc_generated_files/eusart1.d  \
+ build/default/production/mcc_generated_files/eusart1.p1:  \
+ mcc_generated_files/eusart1.c  \
+mcc_generated_files/fvr.h  \
+mcc_generated_files/../byte_converter.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/../mls_manager.h  \
+mcc_generated_files/../zombie_mode.h  \
+mcc_generated_files/mcc.h  \
+mcc_generated_files/../system_power_ranking.h  \
+mcc_generated_files/../thermoblock_mng.h  \
+mcc_generated_files/../steamer_sustainer.h  \
+mcc_generated_files/../eusart_param_list.h  \
+mcc_generated_files/../pump_mng.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/../Descale_fnct.h  \
+mcc_generated_files/device_config.h  \
+mcc_generated_files/../beverage_preselection.h  \
+mcc_generated_files/../ZERO_crossing.h  \
+mcc_generated_files/../ALARM_mng.h  \
+mcc_generated_files/../communication.h  \
+mcc_generated_files/../fnct_steamer_heat_up.h  \
+mcc_generated_files/../steamer_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+mcc_generated_files/../Input_filtering.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+mcc_generated_files/pin_manager.h  \
+mcc_generated_files/../machine_status.h  \
+mcc_generated_files/../flowmeter_mng.h  \
+mcc_generated_files/../Debug.h  \
+mcc_generated_files/adcc.h  \
+mcc_generated_files/../triac_mng.h 

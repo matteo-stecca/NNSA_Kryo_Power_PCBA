@@ -1,0 +1,32 @@
+ build/default/production/machine_ini.d  \
+ build/default/production/machine_ini.p1:  \
+ machine_ini.c  \
+CLEAN_led_mng.h  \
+ui_control_mng.h  \
+visual_mng.h  \
+system_power_ranking.h  \
+mls_manager.h  \
+communication.h  \
+steamer_sustainer.h  \
+freeze_heaters_fnct.h  \
+Descale_fnct.h  \
+clean_fnct.h  \
+beverage_preselection.h  \
+thermoblock_mng.h  \
+led_cfg.h  \
+machine_status.h  \
+emptying_fluid_fnct.h  \
+coffee_fnct.h  \
+flowmeter_mng.h  \
+fnct_steamer_heat_up.h  \
+menu_fnct.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+steamer_mng.h  \
+eeprom_mng.h  \
+milk_fnct_V2.h  \
+click_clack_sound_mng.h  \
+auto_off_fnct.h  \
+pump_mng.h  \
+machine_ini.h 

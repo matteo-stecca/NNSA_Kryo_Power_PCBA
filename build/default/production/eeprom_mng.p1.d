@@ -1,0 +1,20 @@
+ build/default/production/eeprom_mng.d  \
+ build/default/production/eeprom_mng.p1:  \
+ eeprom_mng.c  \
+mcc_generated_files/fvr.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+mcc_generated_files/memory.h  \
+system_tic.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+byte_converter.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+mcc_generated_files/adcc.h 

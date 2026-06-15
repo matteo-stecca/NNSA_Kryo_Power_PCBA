@@ -1,0 +1,32 @@
+ build/default/production/coffee_fnct.d  \
+ build/default/production/coffee_fnct.p1:  \
+ coffee_fnct.c  \
+mcc_generated_files/fvr.h  \
+ZERO_crossing.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+system_power_ranking.h  \
+freeze_heaters_fnct.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+thermoblock_mng.h  \
+led_cfg.h  \
+coffee_fnct.h  \
+flowmeter_mng.h  \
+thermoblock_table.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+statistical_mng.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+click_clack_sound_mng.h  \
+mcc_generated_files/adcc.h  \
+pump_mng.h 

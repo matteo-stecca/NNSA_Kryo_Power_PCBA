@@ -1,0 +1,295 @@
+
+# 1 "heater_power_table.c"
+
+# 13 "C:\Program Files (x86)\Microchip\xc8\v1.45\include\stdint.h"
+typedef signed char int8_t;
+
+# 20
+typedef signed int int16_t;
+
+# 28
+typedef signed short long int int24_t;
+
+# 36
+typedef signed long int int32_t;
+
+# 43
+typedef unsigned char uint8_t;
+
+# 49
+typedef unsigned int uint16_t;
+
+# 56
+typedef unsigned short long int uint24_t;
+
+# 63
+typedef unsigned long int uint32_t;
+
+# 71
+typedef signed char int_least8_t;
+
+# 78
+typedef signed int int_least16_t;
+
+# 90
+typedef signed short long int int_least24_t;
+
+# 98
+typedef signed long int int_least32_t;
+
+# 105
+typedef unsigned char uint_least8_t;
+
+# 111
+typedef unsigned int uint_least16_t;
+
+# 121
+typedef unsigned short long int uint_least24_t;
+
+# 128
+typedef unsigned long int uint_least32_t;
+
+# 137
+typedef signed char int_fast8_t;
+
+# 144
+typedef signed int int_fast16_t;
+
+# 156
+typedef signed short long int int_fast24_t;
+
+# 164
+typedef signed long int int_fast32_t;
+
+# 171
+typedef unsigned char uint_fast8_t;
+
+# 177
+typedef unsigned int uint_fast16_t;
+
+# 187
+typedef unsigned short long int uint_fast24_t;
+
+# 194
+typedef unsigned long int uint_fast32_t;
+
+# 200
+typedef int32_t intmax_t;
+
+
+
+
+typedef uint32_t uintmax_t;
+
+
+
+
+typedef int16_t intptr_t;
+
+
+
+
+typedef uint16_t uintptr_t;
+
+# 20 "heater_power_table.h"
+uint8_t HEATER_get_max_power (uint8_t system_class_power , uint8_t current_ix_flow);
+
+
+
+uint8_t HEATER_get_min_power (uint8_t system_class_power , uint8_t current_ix_flow);
+
+uint8_t HEATER_trim_power ( uint8_t system_class_power, uint8_t current_ix_flow);
+
+# 15 "triac_mng.h"
+void TRIAC_mng_ini ();
+
+# 22
+void TRIAC_rq_all_off ();
+
+# 28
+void TRIAC_heater_power_idx (uint8_t h_idx);
+
+# 35
+void TRIAC_steamer_power_idx (uint8_t s_idx);
+
+# 42
+void TRIAC_ev_water_mode (uint8_t rq_status);
+
+# 49
+void TRIAC_ev_steam_mode (uint8_t rq_status);
+
+# 56
+void TRIAC_ev_combo_mode (uint8_t rq_ev_combo);
+typedef enum
+{
+EV_COMBO_NONE = 0,
+EV_COMBO_ONLY_WATER,
+EV_COMBO_ONLY_STEAM,
+EV_COMBO_WATER_AND_STEAM,
+
+EV_COMBO_LAST_ITEM
+}ev_combo;
+
+# 73
+void TRIAC_water_pump_config (uint8_t enable_cmd, uint8_t pulse_mode, uint8_t on_wave, uint8_t off_wave);
+
+typedef enum
+{
+PUMP_OFF = 0,
+PUMP_ON,
+
+PUMP_ENABLE_LAST_ITEM,
+}e_pump_enable;
+
+# 87
+uint8_t TRIAC_pump_get_mode();
+
+typedef enum
+{
+PUMP_FULL_MODE = 0,
+PUMP_PULSE_MODE,
+
+PUMP_LAST_ITEM,
+}e_pump_pulse_mode;
+
+
+typedef enum
+{
+POW_0PC = 0,
+POW_20PC,
+POW_40PC,
+POW_50PC,
+POW_60PC,
+POW_80PC,
+POW_100PC,
+
+LAST_POW_ITEM
+}e_power_percent_value;
+
+# 117
+void TRIAC_mng ();
+
+# 122
+uint8_t TRIAC_get_current_status();
+
+# 127
+bit TRIAC_get_heater_status();
+bit TRIAC_get_steamer_status();
+bit TRIAC_get_pump_status();
+bit TRIAC_get_ev_steam_status();
+bit TRIAC_get_ev_water_status();
+
+# 18 "system_power_ranking.h"
+void SYS_POW_RANK_init ();
+
+uint8_t SYS_POW_RANK_get_class ();
+typedef enum
+{
+SYSTEM_NORMAL_POWER = 1,
+SYSTEM_LOW_POWER,
+SYSTEM_HIGH_POWER,
+SYSTEM_AB_NORMAL_POWER,
+
+LAST_POWER_VALUE
+}e_sys_pow_ranking;
+
+uint16_t SYS_POW_RANK_get_peak_value();
+void SYS_POW_RANK_run ();
+
+void SYS_POW_RANK_ee ();
+
+# 12 "heater_power_table.c"
+uint8_t HEATER_get_max_power (uint8_t system_class_power , uint8_t current_ix_flow)
+{
+
+
+const uint8_t low_power_table [10] = {POW_0PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC, POW_100PC};
+
+
+const uint8_t normal_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC };
+
+
+
+const uint8_t high_power_table [10] = {POW_0PC, POW_20PC,POW_40PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC};
+
+if (current_ix_flow >= 0 && current_ix_flow < 10)
+{
+if (system_class_power == SYSTEM_LOW_POWER)
+return(low_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_NORMAL_POWER)
+return(normal_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_HIGH_POWER)
+return (high_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+return (high_power_table[current_ix_flow]);
+else
+return (POW_0PC);
+}
+else
+return (POW_0PC);
+}
+
+# 46
+uint8_t HEATER_get_min_power (uint8_t system_class_power , uint8_t current_ix_flow)
+{
+
+
+const uint8_t low_power_table [10] = {POW_0PC, POW_20PC,POW_20PC, POW_40PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC};
+
+
+
+const uint8_t normal_power_table [10] = {POW_0PC, POW_0PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC};
+
+
+
+const uint8_t high_power_table [10] = {POW_0PC, POW_0PC, POW_20PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC};
+
+if (current_ix_flow >= 0 && current_ix_flow < 10)
+{
+if (system_class_power == SYSTEM_LOW_POWER)
+return(low_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_NORMAL_POWER)
+return(normal_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_HIGH_POWER)
+return (high_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+return (high_power_table[current_ix_flow]);
+else
+return (POW_0PC);
+}
+else
+return (POW_0PC);
+}
+
+
+
+uint8_t HEATER_trim_power ( uint8_t system_class_power, uint8_t current_ix_flow)
+{
+
+
+const uint8_t low_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_80PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC};
+
+
+const uint8_t normal_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC};
+
+
+
+const uint8_t high_power_table [10] = {POW_0PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC};
+
+if (current_ix_flow >= 0 && current_ix_flow < 10)
+{
+if (system_class_power == SYSTEM_LOW_POWER)
+return(low_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_NORMAL_POWER)
+return(normal_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_HIGH_POWER)
+return (high_power_table[current_ix_flow]);
+else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+return (high_power_table[current_ix_flow]);
+else
+return (POW_0PC);
+}
+else
+return (POW_0PC);
+}
+

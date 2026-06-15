@@ -1,0 +1,196 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"7 bye_converter.c
+[u S1 `ui 1 `uc -> 2 `i ]
+[n S1 word_byte word_var byte_var ]
+"14
+[u S2 `ul 1 `ui -> 2 `i `uc -> 4 `i ]
+[n S2 long_byte long_var word_var byte_var ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;byte_converter.h: 12: uint16_t char_to_int (uint8_t MsbByte, uint8_t LsbByte);
+[; ;byte_converter.h: 13: uint8_t int_to_char (uint16_t IntValue , uint8_t Idx);
+[; ;byte_converter.h: 14: uint8_t long_to_char (uint32_t LongValue , uint8_t Idx);
+[; ;byte_converter.h: 15: uint32_t char_to_long (uint8_t char_uu, uint8_t char_ul, uint8_t char_lu, uint8_t char_ll);
+[; ;bye_converter.c: 7: union word_byte
+[; ;bye_converter.c: 8: {
+[; ;bye_converter.c: 9: uint16_t word_var;
+[; ;bye_converter.c: 10: uint8_t byte_var[2];
+[; ;bye_converter.c: 11: };
+"12 bye_converter.c
+[v _temp_int `S1 ~T0 @X0 1 e ]
+[; ;bye_converter.c: 12: union word_byte temp_int;
+[; ;bye_converter.c: 14: union long_byte
+[; ;bye_converter.c: 15: {
+[; ;bye_converter.c: 16: unsigned long long_var;
+[; ;bye_converter.c: 17: unsigned int word_var[2];
+[; ;bye_converter.c: 18: unsigned char byte_var[4];
+[; ;bye_converter.c: 19: };
+"21
+[v _temp_long_byte `S2 ~T0 @X0 1 e ]
+[; ;bye_converter.c: 21: union long_byte temp_long_byte;
+"23
+[v _char_to_int `(ui ~T0 @X0 1 ef2`uc`uc ]
+"24
+{
+[; ;bye_converter.c: 23: uint16_t char_to_int (uint8_t MsbByte, uint8_t LsbByte)
+[; ;bye_converter.c: 24: {
+[e :U _char_to_int ]
+"23
+[v _MsbByte `uc ~T0 @X0 1 r1 ]
+[v _LsbByte `uc ~T0 @X0 1 r2 ]
+"24
+[f ]
+[; ;bye_converter.c: 25: temp_int.byte_var[1] = MsbByte;
+"25
+[e = *U + &U . _temp_int 1 * -> -> -> 1 `i `ui `ux -> -> # *U &U . _temp_int 1 `ui `ux _MsbByte ]
+[; ;bye_converter.c: 26: temp_int.byte_var[0] = LsbByte;
+"26
+[e = *U + &U . _temp_int 1 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _temp_int 1 `ui `ux _LsbByte ]
+[; ;bye_converter.c: 28: return (temp_int.word_var);
+"28
+[e ) . _temp_int 0 ]
+[e $UE 3  ]
+[; ;bye_converter.c: 29: }
+"29
+[e :UE 3 ]
+}
+"31
+[v _int_to_char `(uc ~T0 @X0 1 ef2`ui`uc ]
+"32
+{
+[; ;bye_converter.c: 31: uint8_t int_to_char (uint16_t IntValue , uint8_t Idx)
+[; ;bye_converter.c: 32: {
+[e :U _int_to_char ]
+"31
+[v _IntValue `ui ~T0 @X0 1 r1 ]
+[v _Idx `uc ~T0 @X0 1 r2 ]
+"32
+[f ]
+[; ;bye_converter.c: 33: temp_int.word_var = IntValue;
+"33
+[e = . _temp_int 0 _IntValue ]
+[; ;bye_converter.c: 35: if (Idx == 1) return (temp_int.byte_var[1]);
+"35
+[e $ ! == -> _Idx `i -> 1 `i 5  ]
+[e ) *U + &U . _temp_int 1 * -> -> -> 1 `i `ui `ux -> -> # *U &U . _temp_int 1 `ui `ux ]
+[e $UE 4  ]
+[e $U 6  ]
+"36
+[e :U 5 ]
+[; ;bye_converter.c: 36: else return (temp_int.byte_var[0]);
+[e ) *U + &U . _temp_int 1 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _temp_int 1 `ui `ux ]
+[e $UE 4  ]
+[e :U 6 ]
+[; ;bye_converter.c: 37: }
+"37
+[e :UE 4 ]
+}
+"39
+[v _long_to_char `(uc ~T0 @X0 1 ef2`ul`uc ]
+"40
+{
+[; ;bye_converter.c: 39: uint8_t long_to_char (uint32_t LongValue , uint8_t Idx)
+[; ;bye_converter.c: 40: {
+[e :U _long_to_char ]
+"39
+[v _LongValue `ul ~T0 @X0 1 r1 ]
+[v _Idx `uc ~T0 @X0 1 r2 ]
+"40
+[f ]
+[; ;bye_converter.c: 41: temp_long_byte.long_var = LongValue;
+"41
+[e = . _temp_long_byte 0 _LongValue ]
+[; ;bye_converter.c: 43: if (Idx == 3) return (temp_long_byte.byte_var[3]);
+"43
+[e $ ! == -> _Idx `i -> 3 `i 8  ]
+[e ) *U + &U . _temp_long_byte 2 * -> -> -> 3 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux ]
+[e $UE 7  ]
+[e $U 9  ]
+"44
+[e :U 8 ]
+[; ;bye_converter.c: 44: else if (Idx == 2) return (temp_long_byte.byte_var[2]);
+[e $ ! == -> _Idx `i -> 2 `i 10  ]
+[e ) *U + &U . _temp_long_byte 2 * -> -> -> 2 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux ]
+[e $UE 7  ]
+[e $U 11  ]
+"45
+[e :U 10 ]
+[; ;bye_converter.c: 45: else if (Idx == 1) return (temp_long_byte.byte_var[1]);
+[e $ ! == -> _Idx `i -> 1 `i 12  ]
+[e ) *U + &U . _temp_long_byte 2 * -> -> -> 1 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux ]
+[e $UE 7  ]
+[e $U 13  ]
+"46
+[e :U 12 ]
+[; ;bye_converter.c: 46: else if (Idx == 0) return (temp_long_byte.byte_var[0]);
+[e $ ! == -> _Idx `i -> 0 `i 14  ]
+[e ) *U + &U . _temp_long_byte 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux ]
+[e $UE 7  ]
+[e :U 14 ]
+"47
+[e :U 13 ]
+[e :U 11 ]
+[e :U 9 ]
+[; ;bye_converter.c: 47: }
+[e :UE 7 ]
+}
+"49
+[v _char_to_long `(ul ~T0 @X0 1 ef4`uc`uc`uc`uc ]
+"50
+{
+[; ;bye_converter.c: 49: uint32_t char_to_long (uint8_t char_uu, uint8_t char_ul, uint8_t char_lu, uint8_t char_ll)
+[; ;bye_converter.c: 50: {
+[e :U _char_to_long ]
+"49
+[v _char_uu `uc ~T0 @X0 1 r1 ]
+[v _char_ul `uc ~T0 @X0 1 r2 ]
+[v _char_lu `uc ~T0 @X0 1 r3 ]
+[v _char_ll `uc ~T0 @X0 1 r4 ]
+"50
+[f ]
+[; ;bye_converter.c: 51: temp_long_byte.byte_var[3] = char_uu;
+"51
+[e = *U + &U . _temp_long_byte 2 * -> -> -> 3 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux _char_uu ]
+[; ;bye_converter.c: 52: temp_long_byte.byte_var[2] = char_ul;
+"52
+[e = *U + &U . _temp_long_byte 2 * -> -> -> 2 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux _char_ul ]
+[; ;bye_converter.c: 53: temp_long_byte.byte_var[1] = char_lu;
+"53
+[e = *U + &U . _temp_long_byte 2 * -> -> -> 1 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux _char_lu ]
+[; ;bye_converter.c: 54: temp_long_byte.byte_var[0] = char_ll;
+"54
+[e = *U + &U . _temp_long_byte 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _temp_long_byte 2 `ui `ux _char_ll ]
+[; ;bye_converter.c: 56: return (temp_long_byte.long_var);
+"56
+[e ) . _temp_long_byte 0 ]
+[e $UE 15  ]
+[; ;bye_converter.c: 57: }
+"57
+[e :UE 15 ]
+}

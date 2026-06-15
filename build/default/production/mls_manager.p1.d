@@ -1,0 +1,20 @@
+ build/default/production/mls_manager.d  \
+ build/default/production/mls_manager.p1:  \
+ mls_manager.c  \
+mcc_generated_files/fvr.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+mls_manager.h  \
+communication.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+system_tic.h  \
+mcc_generated_files/interrupt_manager.h  \
+mcc_generated_files/tmr0.h  \
+byte_converter.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+mcc_generated_files/adcc.h 

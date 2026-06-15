@@ -1,0 +1,171 @@
+/*
+ * FUNZIONE NASCOSTA : esecuzione della funzione clean.
+ * Da usare inserendo acqua dentro la caraffa latte.
+ * Al momento rimane segreta.
+ */
+
+
+#include "clean_fnct.h"
+#include "external_ntc_table.h"
+#include "Input_filtering.h"
+#include "system_tic.h"
+#include "pump_mng.h"
+#include "steamer_mng.h"
+#include "led_cfg.h"
+#include "triac_mng.h"
+#include "statistical_mng.h"
+#include "mls_manager.h"
+#include "flowmeter_mng.h"
+
+bit clean_exec_rq;
+uint8_t clean_rqst;
+uint8_t clean_progress;
+
+void clean_visual();
+
+/*
+ * Routine di inizializzazoine per la funzione clean
+ */
+void CLEAN_ini()
+{
+    clean_progress = 0;
+    clean_rqst = 0;
+    clean_exec_rq = 0;
+}
+
+/*
+ * Gestisce la richeista di attivazione della funzione clean. Da mettere in RTU
+ * controlla lo stato dei tasti e genera il trigger per lo start della funzione clean
+ */
+bit CLEAN_rq()
+{
+    #define IDLE                0
+    #define WAIT_PRESSED_TIME   1
+    #define LAUNCH_CLEAN        2
+
+    #define LOAD_LONG_PRESSURE_TIMER        PR_dTIME_1SEC
+
+    static uint8_t long_pressure_timer;
+    
+    //gestisce la visualizzazione di questa funzione
+    clean_visual();
+    
+    switch (clean_rqst)  
+    {
+        case IDLE:
+            clean_exec_rq = CLEAN_NO_RQST;
+            
+            if (TRN_SHORT_COFFEE_KEY && !TRN_LONG_COFFEE_KEY && TRN_HOT_FOAM_KEY && GET_ext_sw_combo() == IFD_CARAFE)
+                clean_rqst = WAIT_PRESSED_TIME;
+            else
+                long_pressure_timer = LOAD_LONG_PRESSURE_TIMER;
+        break;
+
+        case WAIT_PRESSED_TIME:
+            
+            clean_exec_rq = CLEAN_NO_RQST;
+            
+            if (ACT_SHORT_COFFEE_KEY && !ACT_LONG_COFFEE_KEY && ACT_NORMAL_COFFEE_KEY && GET_ext_sw_combo() == IFD_CARAFE)
+            {
+                if (long_pressure_timer != 0 && GET_Sw100msTIC())
+                    long_pressure_timer --;
+                
+                if (long_pressure_timer == 0)
+                    clean_rqst = LAUNCH_CLEAN;
+            }
+            else
+                clean_rqst = IDLE;
+                
+        break;
+
+        case LAUNCH_CLEAN:
+                clean_exec_rq = CLEAN_EXEC_RQST;
+                clean_rqst = IDLE;
+        break;
+      
+        default:
+            clean_rqst = IDLE;
+        break;
+    }
+    return (clean_exec_rq);
+}
+
+/*
+ * Core function. Esecuzione della funzione clean.
+ */
+void CLEAN_run()
+{
+    static uint8_t error_timer;
+
+    switch (clean_progress)
+    {
+        case CLEAN_ONGOING:
+            if (ACT_SHORT_COFFEE_KEY && !ACT_LONG_COFFEE_KEY && ACT_NORMAL_COFFEE_KEY && GET_ext_sw_combo() == IFD_CARAFE && MLS_get_status() == MILK_EMPTY)
+                {
+                        STEAMER_run(STEAMER_DISP_CRTL,TEMP_130C);
+                PUMP_dispense(MODE_CLEAN,PUMP_FOREVER_PULSES);
+                        TRIAC_ev_combo_mode(EV_COMBO_ONLY_STEAM);                            
+                        
+                clean_progress = CLEAN_ONGOING;                
+            }
+            else
+            {
+                clean_progress = CLEAN_COMPLETE;
+                PUMP_ini();
+                TRIAC_ev_combo_mode(EV_COMBO_NONE);
+            }
+            
+            if (PUMP_get_status() == DISPENSE_ERROR)
+            {
+                clean_progress = CLEAN_SHOW_ERROR;
+                TRIAC_ev_combo_mode(EV_COMBO_NONE);
+            }
+        break;
+        
+        case CLEAN_SHOW_ERROR:
+            STEAMER_run(STEAMER_DISABLE,0);
+
+            if (error_timer != 0 && GET_Sw100msTIC())
+                error_timer --;
+            
+            if (error_timer == 0)
+            clean_progress = CLEAN_COMPLETE;
+        break;
+            
+        case CLEAN_COMPLETE:
+            STATISTICS_ifd_wat_pulses_buff(FLOWMETER_get_last_bev_pulses());
+            clean_progress = CLEAN_ONGOING;
+        break;
+              
+        default:
+            clean_progress = CLEAN_COMPLETE;
+        break;
+    }
+}
+
+/*
+uint8_t CLEAN_get_status()
+{
+    return (clean_progress);
+}
+
+/*
+ * Gestione della visualizzazione per la funzione milk
+ */
+void clean_visual ()
+{
+    LedCfg.status[LED_SHORT_COFFEE] = SET_OFF;
+    LedCfg.status[LED_LONG_COFFEE] = SET_OFF;
+    LedCfg.status[LED_NORMAL_COFFEE] = SET_OFF;
+
+    if (clean_progress != CLEAN_SHOW_ERROR)
+    {
+        LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_FAST;
+    }
+    else
+    {
+        LedCfg.status[LED_SHORT_COFFEE] = SET_BLINK_FAST;
+        LedCfg.status[LED_LONG_COFFEE] = SET_BLINK_FAST;
+        LedCfg.status[LED_NORMAL_COFFEE] = SET_BLINK_FAST;      
+    }
+}

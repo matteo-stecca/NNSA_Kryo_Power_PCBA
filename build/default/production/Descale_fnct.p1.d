@@ -1,0 +1,29 @@
+ build/default/production/Descale_fnct.d  \
+ build/default/production/Descale_fnct.p1:  \
+ Descale_fnct.c  \
+mcc_generated_files/fvr.h  \
+CLEAN_led_mng.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+mcc_generated_files/eusart1.h  \
+Descale_fnct.h  \
+mcc_generated_files/device_config.h  \
+thermoblock_mng.h  \
+led_cfg.h  \
+flowmeter_mng.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+steamer_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+statistical_mng.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+mcc_generated_files/adcc.h  \
+pump_mng.h 

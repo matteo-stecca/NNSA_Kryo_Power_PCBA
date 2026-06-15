@@ -1,0 +1,295 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"34 click_clack_sound_mng.c
+[c E5 0 1 2 .. ]
+[n E5 . CLICK_CLACK_COMPLETE CLICK_CLACK_ONGOING CLICK_CLACK_LAST  ]
+"55 system_tic.h
+[v _GET_Sw100msTIC `(uc ~T0 @X0 0 ef ]
+"56 triac_mng.h
+[v _TRIAC_ev_combo_mode `(v ~T0 @X0 0 ef1`uc ]
+"65 click_clack_sound_mng.c
+[c E83 0 1 2 3 4 .. ]
+[n E83 . EV_COMBO_NONE EV_COMBO_ONLY_WATER EV_COMBO_ONLY_STEAM EV_COMBO_WATER_AND_STEAM EV_COMBO_LAST_ITEM  ]
+[; ;click_clack_sound_mng.h: 17: void CLICK_CLACK_SOUND_ini();
+[; ;click_clack_sound_mng.h: 20: void CLICK_CLACK_SOUND_rq_exec();
+[; ;click_clack_sound_mng.h: 23: void CLICK_CLACK_SOUND_run();
+[; ;click_clack_sound_mng.h: 26: bit CLICK_CLACK_SOUND_get_status();
+[; ;click_clack_sound_mng.h: 27: typedef enum
+[; ;click_clack_sound_mng.h: 28: {
+[; ;click_clack_sound_mng.h: 29: CLICK_CLACK_COMPLETE = 0,
+[; ;click_clack_sound_mng.h: 30: CLICK_CLACK_ONGOING,
+[; ;click_clack_sound_mng.h: 32: CLICK_CLACK_LAST,
+[; ;click_clack_sound_mng.h: 33: };
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;system_tic.h: 49: void SYSTEM_TIC_ini();
+[; ;system_tic.h: 50: void SYSTEM_TIC_run();
+[; ;system_tic.h: 52: void SET_master10msTic();
+[; ;system_tic.h: 54: uint8_t GET_Sw10msTIC();
+[; ;system_tic.h: 55: uint8_t GET_Sw100msTIC();
+[; ;system_tic.h: 56: uint8_t GET_Sw200msTIC();
+[; ;system_tic.h: 57: uint8_t GET_Sw500msTIC();
+[; ;system_tic.h: 58: uint8_t GET_Sw1sTIC();
+[; ;system_tic.h: 60: uint8_t GET_system_init_done();
+[; ;Input_filtering.h: 11: void input_filtering (void);
+[; ;Input_filtering.h: 12: void RST_key_status();
+[; ;Input_filtering.h: 15: union byte_split
+[; ;Input_filtering.h: 16: {
+[; ;Input_filtering.h: 17: unsigned char entire_byte;
+[; ;Input_filtering.h: 19: struct s_bit
+[; ;Input_filtering.h: 20: {
+[; ;Input_filtering.h: 21: unsigned char bit_member0:1;
+[; ;Input_filtering.h: 22: unsigned char bit_member1:1;
+[; ;Input_filtering.h: 23: unsigned char bit_member2:1;
+[; ;Input_filtering.h: 24: unsigned char bit_member3:1;
+[; ;Input_filtering.h: 25: unsigned char bit_member4:1;
+[; ;Input_filtering.h: 26: unsigned char bit_member5:1;
+[; ;Input_filtering.h: 27: unsigned char bit_member6:1;
+[; ;Input_filtering.h: 28: unsigned char bit_member7:1;
+[; ;Input_filtering.h: 29: }s_bit;
+[; ;Input_filtering.h: 30: };
+[; ;Input_filtering.h: 34: extern union byte_split actual_keys;
+[; ;Input_filtering.h: 51: extern union byte_split Transition_keys;
+[; ;Input_filtering.h: 68: extern union byte_split Prg_keys;
+[; ;Input_filtering.h: 113: uint8_t GET_ext_sw_combo();
+[; ;Input_filtering.h: 115: typedef enum
+[; ;Input_filtering.h: 116: {
+[; ;Input_filtering.h: 117: IFD_CARAFE = 0,
+[; ;Input_filtering.h: 118: DESC_WATER_PIPE,
+[; ;Input_filtering.h: 119: NO_ACCESSORIES,
+[; ;Input_filtering.h: 121: LAST_COMBO
+[; ;Input_filtering.h: 122: }e_get_ext_sw_combo;
+[; ;triac_mng.h: 15: void TRIAC_mng_ini ();
+[; ;triac_mng.h: 22: void TRIAC_rq_all_off ();
+[; ;triac_mng.h: 28: void TRIAC_heater_power_idx (uint8_t h_idx);
+[; ;triac_mng.h: 35: void TRIAC_steamer_power_idx (uint8_t s_idx);
+[; ;triac_mng.h: 42: void TRIAC_ev_water_mode (uint8_t rq_status);
+[; ;triac_mng.h: 49: void TRIAC_ev_steam_mode (uint8_t rq_status);
+[; ;triac_mng.h: 56: void TRIAC_ev_combo_mode (uint8_t rq_ev_combo);
+[; ;triac_mng.h: 57: typedef enum
+[; ;triac_mng.h: 58: {
+[; ;triac_mng.h: 59: EV_COMBO_NONE = 0,
+[; ;triac_mng.h: 60: EV_COMBO_ONLY_WATER,
+[; ;triac_mng.h: 61: EV_COMBO_ONLY_STEAM,
+[; ;triac_mng.h: 62: EV_COMBO_WATER_AND_STEAM,
+[; ;triac_mng.h: 64: EV_COMBO_LAST_ITEM
+[; ;triac_mng.h: 65: }ev_combo;
+[; ;triac_mng.h: 73: void TRIAC_water_pump_config (uint8_t enable_cmd, uint8_t pulse_mode, uint8_t on_wave, uint8_t off_wave);
+[; ;triac_mng.h: 75: typedef enum
+[; ;triac_mng.h: 76: {
+[; ;triac_mng.h: 77: PUMP_OFF = 0,
+[; ;triac_mng.h: 78: PUMP_ON,
+[; ;triac_mng.h: 80: PUMP_ENABLE_LAST_ITEM,
+[; ;triac_mng.h: 81: }e_pump_enable;
+[; ;triac_mng.h: 87: uint8_t TRIAC_pump_get_mode();
+[; ;triac_mng.h: 89: typedef enum
+[; ;triac_mng.h: 90: {
+[; ;triac_mng.h: 91: PUMP_FULL_MODE = 0,
+[; ;triac_mng.h: 92: PUMP_PULSE_MODE,
+[; ;triac_mng.h: 94: PUMP_LAST_ITEM,
+[; ;triac_mng.h: 95: }e_pump_pulse_mode;
+[; ;triac_mng.h: 98: typedef enum
+[; ;triac_mng.h: 99: {
+[; ;triac_mng.h: 100: POW_0PC = 0,
+[; ;triac_mng.h: 101: POW_20PC,
+[; ;triac_mng.h: 102: POW_40PC,
+[; ;triac_mng.h: 103: POW_50PC,
+[; ;triac_mng.h: 104: POW_60PC,
+[; ;triac_mng.h: 105: POW_80PC,
+[; ;triac_mng.h: 106: POW_100PC,
+[; ;triac_mng.h: 108: LAST_POW_ITEM
+[; ;triac_mng.h: 109: }e_power_percent_value;
+[; ;triac_mng.h: 117: void TRIAC_mng ();
+[; ;triac_mng.h: 122: uint8_t TRIAC_get_current_status();
+[; ;triac_mng.h: 127: bit TRIAC_get_heater_status();
+[; ;triac_mng.h: 128: bit TRIAC_get_steamer_status();
+[; ;triac_mng.h: 129: bit TRIAC_get_pump_status();
+[; ;triac_mng.h: 130: bit TRIAC_get_ev_steam_status();
+[; ;triac_mng.h: 131: bit TRIAC_get_ev_water_status();
+"10 click_clack_sound_mng.c
+[v _do_a_click_clack `b ~T0 @X0 1 e ]
+[; ;click_clack_sound_mng.c: 10: bit do_a_click_clack;
+"11
+[v _click_clack_sequence `uc ~T0 @X0 1 e ]
+[; ;click_clack_sound_mng.c: 11: uint8_t click_clack_sequence;
+"16
+[v _CLICK_CLACK_SOUND_ini `(v ~T0 @X0 1 ef ]
+"17
+{
+[; ;click_clack_sound_mng.c: 16: void CLICK_CLACK_SOUND_ini()
+[; ;click_clack_sound_mng.c: 17: {
+[e :U _CLICK_CLACK_SOUND_ini ]
+[f ]
+[; ;click_clack_sound_mng.c: 18: click_clack_sequence = 0;
+"18
+[e = _click_clack_sequence -> -> 0 `i `uc ]
+[; ;click_clack_sound_mng.c: 19: }
+"19
+[e :UE 3 ]
+}
+"24
+[v _CLICK_CLACK_SOUND_rq_exec `(v ~T0 @X0 1 ef ]
+"25
+{
+[; ;click_clack_sound_mng.c: 24: void CLICK_CLACK_SOUND_rq_exec()
+[; ;click_clack_sound_mng.c: 25: {
+[e :U _CLICK_CLACK_SOUND_rq_exec ]
+[f ]
+[; ;click_clack_sound_mng.c: 26: do_a_click_clack = 1;
+"26
+[e = _do_a_click_clack -> -> 1 `i `b ]
+[; ;click_clack_sound_mng.c: 27: }
+"27
+[e :UE 4 ]
+}
+"32
+[v _CLICK_CLACK_SOUND_get_status `(b ~T0 @X0 1 ef ]
+"33
+{
+[; ;click_clack_sound_mng.c: 32: bit CLICK_CLACK_SOUND_get_status()
+[; ;click_clack_sound_mng.c: 33: {
+[e :U _CLICK_CLACK_SOUND_get_status ]
+[f ]
+[; ;click_clack_sound_mng.c: 34: if (do_a_click_clack == 1) return (CLICK_CLACK_ONGOING);
+"34
+[e $ ! == -> _do_a_click_clack `i -> 1 `i 6  ]
+[e ) -> . `E5 1 `b ]
+[e $UE 5  ]
+[e $U 7  ]
+"35
+[e :U 6 ]
+[; ;click_clack_sound_mng.c: 35: else return (CLICK_CLACK_COMPLETE);
+[e ) -> . `E5 0 `b ]
+[e $UE 5  ]
+[e :U 7 ]
+[; ;click_clack_sound_mng.c: 36: }
+"36
+[e :UE 5 ]
+}
+"42
+[v _CLICK_CLACK_SOUND_run `(v ~T0 @X0 1 ef ]
+"43
+{
+[; ;click_clack_sound_mng.c: 42: void CLICK_CLACK_SOUND_run()
+[; ;click_clack_sound_mng.c: 43: {
+[e :U _CLICK_CLACK_SOUND_run ]
+[f ]
+"48
+[v F125 `uc ~T0 @X0 1 s ev_click_clack_timer ]
+[; ;click_clack_sound_mng.c: 48: static uint8_t ev_click_clack_timer;
+[; ;click_clack_sound_mng.c: 50: switch (click_clack_sequence)
+"50
+[e $U 10  ]
+[; ;click_clack_sound_mng.c: 51: {
+"51
+{
+[; ;click_clack_sound_mng.c: 52: case 0:
+"52
+[e :U 11 ]
+[; ;click_clack_sound_mng.c: 53: if (do_a_click_clack == 1)
+"53
+[e $ ! == -> _do_a_click_clack `i -> 1 `i 12  ]
+[; ;click_clack_sound_mng.c: 54: {
+"54
+{
+[; ;click_clack_sound_mng.c: 55: click_clack_sequence = 1;
+"55
+[e = _click_clack_sequence -> -> 1 `i `uc ]
+[; ;click_clack_sound_mng.c: 56: ev_click_clack_timer = 2;
+"56
+[e = F125 -> -> 2 `i `uc ]
+"57
+}
+[e :U 12 ]
+[; ;click_clack_sound_mng.c: 57: }
+[; ;click_clack_sound_mng.c: 58: break;
+"58
+[e $U 9  ]
+[; ;click_clack_sound_mng.c: 60: case 1:
+"60
+[e :U 13 ]
+[; ;click_clack_sound_mng.c: 61: if (ev_click_clack_timer != 0 && GET_Sw100msTIC())
+"61
+[e $ ! && != -> F125 `i -> 0 `i != -> ( _GET_Sw100msTIC ..  `i -> -> -> 0 `i `uc `i 14  ]
+[; ;click_clack_sound_mng.c: 62: ev_click_clack_timer --;
+"62
+[e -- F125 -> -> 1 `i `uc ]
+[e :U 14 ]
+[; ;click_clack_sound_mng.c: 64: if (ev_click_clack_timer != 0)
+"64
+[e $ ! != -> F125 `i -> 0 `i 15  ]
+[; ;click_clack_sound_mng.c: 65: TRIAC_ev_combo_mode(EV_COMBO_ONLY_WATER);
+"65
+[e ( _TRIAC_ev_combo_mode (1 -> . `E83 1 `uc ]
+[e $U 16  ]
+"66
+[e :U 15 ]
+[; ;click_clack_sound_mng.c: 66: else
+[; ;click_clack_sound_mng.c: 67: {
+"67
+{
+[; ;click_clack_sound_mng.c: 68: TRIAC_ev_combo_mode(EV_COMBO_NONE);
+"68
+[e ( _TRIAC_ev_combo_mode (1 -> . `E83 0 `uc ]
+[; ;click_clack_sound_mng.c: 69: click_clack_sequence = 0;
+"69
+[e = _click_clack_sequence -> -> 0 `i `uc ]
+[; ;click_clack_sound_mng.c: 70: do_a_click_clack = 0;
+"70
+[e = _do_a_click_clack -> -> 0 `i `b ]
+"71
+}
+[e :U 16 ]
+[; ;click_clack_sound_mng.c: 71: }
+[; ;click_clack_sound_mng.c: 72: break;
+"72
+[e $U 9  ]
+[; ;click_clack_sound_mng.c: 74: default:
+"74
+[e :U 17 ]
+[; ;click_clack_sound_mng.c: 75: click_clack_sequence = 0;
+"75
+[e = _click_clack_sequence -> -> 0 `i `uc ]
+[; ;click_clack_sound_mng.c: 76: break;
+"76
+[e $U 9  ]
+"77
+}
+[; ;click_clack_sound_mng.c: 77: }
+[e $U 9  ]
+"50
+[e :U 10 ]
+[e [\ _click_clack_sequence , $ -> -> 0 `i `uc 11
+ , $ -> -> 1 `i `uc 13
+ 17 ]
+"77
+[e :U 9 ]
+[; ;click_clack_sound_mng.c: 78: }
+"78
+[e :UE 8 ]
+}

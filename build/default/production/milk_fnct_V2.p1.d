@@ -1,0 +1,40 @@
+ build/default/production/milk_fnct_V2.d  \
+ build/default/production/milk_fnct_V2.p1:  \
+ milk_fnct_V2.c  \
+mcc_generated_files/fvr.h  \
+CLEAN_led_mng.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+mls_manager.h  \
+communication.h  \
+steamer_sustainer.h  \
+freeze_heaters_fnct.h  \
+steamer_table.h  \
+mcc_generated_files/eusart1.h  \
+Descale_fnct.h  \
+mcc_generated_files/device_config.h  \
+ifd_hygiene_maintenance.h  \
+thermoblock_mng.h  \
+led_cfg.h  \
+machine_status.h  \
+coffee_fnct.h  \
+flowmeter_mng.h  \
+thermoblock_table.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+steamer_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+statistical_mng.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+milk_fnct_V2.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+click_clack_sound_mng.h  \
+mcc_generated_files/adcc.h  \
+pump_mng.h 

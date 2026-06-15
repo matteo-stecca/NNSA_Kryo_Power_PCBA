@@ -1,0 +1,569 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"97 ifd_hygiene_maintenance.c
+[c E75 0 1 2 3 .. ]
+[n E75 . IFD_CARAFE DESC_WATER_PIPE NO_ACCESSORIES LAST_COMBO  ]
+"113 Input_filtering.h
+[v _GET_ext_sw_combo `(uc ~T0 @X0 0 ef ]
+"105 ifd_hygiene_maintenance.c
+[c E32 0 1 2 .. ]
+[n E32 . IFD_HYGIENE_GO IFD_HYGIENE_NOGO IFD_HYGIENE_LAST  ]
+"55 system_tic.h
+[v _GET_Sw100msTIC `(uc ~T0 @X0 0 ef ]
+"25 led_cfg.h
+[v _LED_cler_cfg `(v ~T0 @X0 0 ef ]
+"54 system_tic.h
+[v _GET_Sw10msTIC `(uc ~T0 @X0 0 ef ]
+"189 ifd_hygiene_maintenance.c
+[c E95 0 1 2 3 4 5 6 7 .. ]
+[n E95 . LED_SHORT_COFFEE LED_ESPRESSO_COFFEE LED_LONG_COFFEE LED_MILK LED_DESCALE LED_CLEAN LED_CAPPUCCINO LED_NUMBER  ]
+"58 led_cfg.h
+[s S3 `uc . `E95 7 ]
+[n S3 . status ]
+"62
+[v _LedCfg `S3 ~T0 @X0 0 e ]
+"191 ifd_hygiene_maintenance.c
+[c E40 0 1 2 .. ]
+[n E40 . MANTENANCE_MSG_NOT_COMPLETE MANTENANCE_MSG_COMPLETE MANTENANCE_MSG_LAST  ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;ifd_hygiene_maintenance.h: 36: void START_hygiene_maintenance ();
+[; ;ifd_hygiene_maintenance.h: 43: void CLEAR_hygiene_maintenance ();
+[; ;ifd_hygiene_maintenance.h: 51: uint8_t GET_hygiene_maintenance_sts();
+[; ;ifd_hygiene_maintenance.h: 53: typedef enum
+[; ;ifd_hygiene_maintenance.h: 54: {
+[; ;ifd_hygiene_maintenance.h: 55: IFD_HYGIENE_GO = 0,
+[; ;ifd_hygiene_maintenance.h: 56: IFD_HYGIENE_NOGO,
+[; ;ifd_hygiene_maintenance.h: 58: IFD_HYGIENE_LAST,
+[; ;ifd_hygiene_maintenance.h: 59: }e_hyg_sts;
+[; ;ifd_hygiene_maintenance.h: 66: void FORCE_hygiene_maintenance();
+[; ;ifd_hygiene_maintenance.h: 74: void IFD_hygiene_maintenance_run();
+[; ;ifd_hygiene_maintenance.h: 82: uint8_t MANTENANCE_msg_get_phase();
+[; ;ifd_hygiene_maintenance.h: 83: typedef enum
+[; ;ifd_hygiene_maintenance.h: 84: {
+[; ;ifd_hygiene_maintenance.h: 85: MANTENANCE_MSG_NOT_COMPLETE = 0,
+[; ;ifd_hygiene_maintenance.h: 86: MANTENANCE_MSG_COMPLETE,
+[; ;ifd_hygiene_maintenance.h: 87: MANTENANCE_MSG_LAST,
+[; ;ifd_hygiene_maintenance.h: 88: }e_maintenance_msg_get;
+[; ;ifd_hygiene_maintenance.h: 97: void INCREASE_hygiene_counter ();
+[; ;ifd_hygiene_maintenance.h: 107: void MAINTENANCE_msg_run();
+[; ;system_tic.h: 49: void SYSTEM_TIC_ini();
+[; ;system_tic.h: 50: void SYSTEM_TIC_run();
+[; ;system_tic.h: 52: void SET_master10msTic();
+[; ;system_tic.h: 54: uint8_t GET_Sw10msTIC();
+[; ;system_tic.h: 55: uint8_t GET_Sw100msTIC();
+[; ;system_tic.h: 56: uint8_t GET_Sw200msTIC();
+[; ;system_tic.h: 57: uint8_t GET_Sw500msTIC();
+[; ;system_tic.h: 58: uint8_t GET_Sw1sTIC();
+[; ;system_tic.h: 60: uint8_t GET_system_init_done();
+[; ;Input_filtering.h: 11: void input_filtering (void);
+[; ;Input_filtering.h: 12: void RST_key_status();
+[; ;Input_filtering.h: 15: union byte_split
+[; ;Input_filtering.h: 16: {
+[; ;Input_filtering.h: 17: unsigned char entire_byte;
+[; ;Input_filtering.h: 19: struct s_bit
+[; ;Input_filtering.h: 20: {
+[; ;Input_filtering.h: 21: unsigned char bit_member0:1;
+[; ;Input_filtering.h: 22: unsigned char bit_member1:1;
+[; ;Input_filtering.h: 23: unsigned char bit_member2:1;
+[; ;Input_filtering.h: 24: unsigned char bit_member3:1;
+[; ;Input_filtering.h: 25: unsigned char bit_member4:1;
+[; ;Input_filtering.h: 26: unsigned char bit_member5:1;
+[; ;Input_filtering.h: 27: unsigned char bit_member6:1;
+[; ;Input_filtering.h: 28: unsigned char bit_member7:1;
+[; ;Input_filtering.h: 29: }s_bit;
+[; ;Input_filtering.h: 30: };
+[; ;Input_filtering.h: 34: extern union byte_split actual_keys;
+[; ;Input_filtering.h: 51: extern union byte_split Transition_keys;
+[; ;Input_filtering.h: 68: extern union byte_split Prg_keys;
+[; ;Input_filtering.h: 113: uint8_t GET_ext_sw_combo();
+[; ;Input_filtering.h: 115: typedef enum
+[; ;Input_filtering.h: 116: {
+[; ;Input_filtering.h: 117: IFD_CARAFE = 0,
+[; ;Input_filtering.h: 118: DESC_WATER_PIPE,
+[; ;Input_filtering.h: 119: NO_ACCESSORIES,
+[; ;Input_filtering.h: 121: LAST_COMBO
+[; ;Input_filtering.h: 122: }e_get_ext_sw_combo;
+[; ;led_cfg.h: 22: void LED_ini();
+[; ;led_cfg.h: 23: void LED_run();
+[; ;led_cfg.h: 25: void LED_cler_cfg();
+[; ;led_cfg.h: 27: typedef enum
+[; ;led_cfg.h: 28: {
+[; ;led_cfg.h: 29: SET_OFF = 0,
+[; ;led_cfg.h: 30: SET_ON,
+[; ;led_cfg.h: 31: SET_BLINK_SLOW,
+[; ;led_cfg.h: 32: SET_BLINK_FAST,
+[; ;led_cfg.h: 33: SET_FADE,
+[; ;led_cfg.h: 34: SET_HALF_LIGHT,
+[; ;led_cfg.h: 35: SET_BLINK_05HZ,
+[; ;led_cfg.h: 36: SET_BLINK_025HZ,
+[; ;led_cfg.h: 38: STATUS_LAST_ITEM
+[; ;led_cfg.h: 39: }e_status;
+[; ;led_cfg.h: 42: typedef enum
+[; ;led_cfg.h: 43: {
+[; ;led_cfg.h: 44: LED_SHORT_COFFEE = 0,
+[; ;led_cfg.h: 45: LED_ESPRESSO_COFFEE,
+[; ;led_cfg.h: 46: LED_LONG_COFFEE,
+[; ;led_cfg.h: 47: LED_MILK,
+[; ;led_cfg.h: 48: LED_DESCALE,
+[; ;led_cfg.h: 49: LED_CLEAN,
+[; ;led_cfg.h: 50: LED_CAPPUCCINO,
+[; ;led_cfg.h: 52: LED_NUMBER
+[; ;led_cfg.h: 53: }e_led_list;
+[; ;led_cfg.h: 57: typedef struct
+[; ;led_cfg.h: 58: {
+[; ;led_cfg.h: 59: uint8_t status[LED_NUMBER];
+[; ;led_cfg.h: 60: }s_led_property;
+[; ;led_cfg.h: 62: extern s_led_property LedCfg;
+[; ;led_cfg.h: 65: uint16_t get_led_cfg ();
+[; ;Debug.h: 2: extern unsigned char char_var_dbg1;
+[; ;Debug.h: 3: extern unsigned char char_var_dbg2;
+[; ;Debug.h: 4: extern unsigned char char_var_dbg3;
+[; ;Debug.h: 5: extern unsigned char char_var_dbg4;
+[; ;Debug.h: 6: extern unsigned int int_var_dbg;
+[; ;Debug.h: 7: extern unsigned int int_var_dbg1;
+[; ;Debug.h: 8: extern unsigned int int_var_dbg2;
+[; ;Debug.h: 9: extern unsigned long long_var_dbg1;
+[; ;Debug.h: 10: extern unsigned long long_var_dbg2;
+[; ;Debug.h: 11: extern unsigned long long_var_dbg3;
+[; ;CLEAN_led_mng.h: 16: void CLEAN_led_ini();
+[; ;CLEAN_led_mng.h: 21: void CLEAN_set_led_phase (uint8_t led_phase);
+[; ;CLEAN_led_mng.h: 22: typedef enum
+[; ;CLEAN_led_mng.h: 23: {
+[; ;CLEAN_led_mng.h: 24: CLEAN_LED_IDLE = 0,
+[; ;CLEAN_led_mng.h: 25: CLEAN_LED_RQST_EXEC_RINSE,
+[; ;CLEAN_led_mng.h: 26: CLEAN_LED_RINSE_ONGOING,
+[; ;CLEAN_led_mng.h: 27: CLEAN_LED_RQST_DISMANTLE,
+[; ;CLEAN_led_mng.h: 28: CLEAN_LED_IFD_BLOCKED,
+[; ;CLEAN_led_mng.h: 30: CLEAN_LED_PHASE_LAST,
+[; ;CLEAN_led_mng.h: 31: }e_clean_led_phase;
+[; ;CLEAN_led_mng.h: 35: uint8_t CLEAN_get_led_phase();
+[; ;CLEAN_led_mng.h: 37: void CLEAN_led_run();
+[; ;CLEAN_led_mng.h: 39: void CLEAN_led_on_rqst();
+"18 ifd_hygiene_maintenance.c
+[v _enable_hygiene_maintenance `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 18: static uint8_t enable_hygiene_maintenance;
+"19
+[v _hygiene_sequence `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 19: static uint8_t hygiene_sequence;
+"20
+[v _hygiene_block_sts `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 20: static uint8_t hygiene_block_sts;
+"21
+[v _maintenance_msg_sts `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 21: static uint8_t maintenance_msg_sts;
+"22
+[v _force_sudden_block `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 22: static uint8_t force_sudden_block;
+"23
+[v _max_ifd_disp_counter `uc ~T0 @X0 1 s ]
+[; ;ifd_hygiene_maintenance.c: 23: static uint8_t max_ifd_disp_counter;
+"30
+[v _START_hygiene_maintenance `(v ~T0 @X0 1 ef ]
+"31
+{
+[; ;ifd_hygiene_maintenance.c: 30: void START_hygiene_maintenance ()
+[; ;ifd_hygiene_maintenance.c: 31: {
+[e :U _START_hygiene_maintenance ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 32: enable_hygiene_maintenance = 1;
+"32
+[e = _enable_hygiene_maintenance -> -> 1 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 33: }
+"33
+[e :UE 4 ]
+}
+"40
+[v _CLEAR_hygiene_maintenance `(v ~T0 @X0 1 ef ]
+"41
+{
+[; ;ifd_hygiene_maintenance.c: 40: void CLEAR_hygiene_maintenance ()
+[; ;ifd_hygiene_maintenance.c: 41: {
+[e :U _CLEAR_hygiene_maintenance ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 42: hygiene_sequence = 0;
+"42
+[e = _hygiene_sequence -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 43: }
+"43
+[e :UE 5 ]
+}
+"51
+[v _FORCE_hygiene_maintenance `(v ~T0 @X0 1 ef ]
+"52
+{
+[; ;ifd_hygiene_maintenance.c: 51: void FORCE_hygiene_maintenance()
+[; ;ifd_hygiene_maintenance.c: 52: {
+[e :U _FORCE_hygiene_maintenance ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 53: force_sudden_block = 1;
+"53
+[e = _force_sudden_block -> -> 1 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 54: }
+"54
+[e :UE 6 ]
+}
+"62
+[v _INCREASE_hygiene_counter `(v ~T0 @X0 1 ef ]
+"63
+{
+[; ;ifd_hygiene_maintenance.c: 62: void INCREASE_hygiene_counter ()
+[; ;ifd_hygiene_maintenance.c: 63: {
+[e :U _INCREASE_hygiene_counter ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 64: if (max_ifd_disp_counter < 5)
+"64
+[e $ ! < -> _max_ifd_disp_counter `i -> 5 `i 8  ]
+[; ;ifd_hygiene_maintenance.c: 65: max_ifd_disp_counter ++;
+"65
+[e ++ _max_ifd_disp_counter -> -> 1 `i `uc ]
+[e :U 8 ]
+[; ;ifd_hygiene_maintenance.c: 66: }
+"66
+[e :UE 7 ]
+}
+"75
+[v _GET_hygiene_maintenance_sts `(uc ~T0 @X0 1 ef ]
+"76
+{
+[; ;ifd_hygiene_maintenance.c: 75: uint8_t GET_hygiene_maintenance_sts()
+[; ;ifd_hygiene_maintenance.c: 76: {
+[e :U _GET_hygiene_maintenance_sts ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 77: return(hygiene_block_sts);
+"77
+[e ) _hygiene_block_sts ]
+[e $UE 9  ]
+[; ;ifd_hygiene_maintenance.c: 78: }
+"78
+[e :UE 9 ]
+}
+"85
+[v _IFD_hygiene_maintenance_run `(v ~T0 @X0 1 ef ]
+"86
+{
+[; ;ifd_hygiene_maintenance.c: 85: void IFD_hygiene_maintenance_run()
+[; ;ifd_hygiene_maintenance.c: 86: {
+[e :U _IFD_hygiene_maintenance_run ]
+[f ]
+"93
+[v F140 `ui ~T0 @X0 1 s hygiene_ifd_block_timer ]
+"94
+[v F141 `ui ~T0 @X0 1 s ifd_reset_block_timer ]
+[; ;ifd_hygiene_maintenance.c: 93: static uint16_t hygiene_ifd_block_timer;
+[; ;ifd_hygiene_maintenance.c: 94: static uint16_t ifd_reset_block_timer;
+[; ;ifd_hygiene_maintenance.c: 97: if (IFD_CARAFE == GET_ext_sw_combo())
+"97
+[e $ ! == -> . `E75 0 `i -> ( _GET_ext_sw_combo ..  `i 11  ]
+[; ;ifd_hygiene_maintenance.c: 98: {
+"98
+{
+[; ;ifd_hygiene_maintenance.c: 100: if (enable_hygiene_maintenance)
+"100
+[e $ ! != -> _enable_hygiene_maintenance `i -> -> -> 0 `i `uc `i 12  ]
+[; ;ifd_hygiene_maintenance.c: 101: {
+"101
+{
+[; ;ifd_hygiene_maintenance.c: 102: switch (hygiene_sequence)
+"102
+[e $U 14  ]
+[; ;ifd_hygiene_maintenance.c: 103: {
+"103
+{
+[; ;ifd_hygiene_maintenance.c: 104: case 0:
+"104
+[e :U 15 ]
+[; ;ifd_hygiene_maintenance.c: 105: hygiene_block_sts = IFD_HYGIENE_GO;
+"105
+[e = _hygiene_block_sts -> . `E32 0 `uc ]
+[; ;ifd_hygiene_maintenance.c: 106: hygiene_ifd_block_timer = 18000;
+"106
+[e = F140 -> -> 18000 `i `ui ]
+[; ;ifd_hygiene_maintenance.c: 107: hygiene_sequence = 1;
+"107
+[e = _hygiene_sequence -> -> 1 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 108: break;
+"108
+[e $U 13  ]
+[; ;ifd_hygiene_maintenance.c: 110: case 1:
+"110
+[e :U 16 ]
+[; ;ifd_hygiene_maintenance.c: 111: if (hygiene_ifd_block_timer != 0 && GET_Sw100msTIC())
+"111
+[e $ ! && != F140 -> -> 0 `i `ui != -> ( _GET_Sw100msTIC ..  `i -> -> -> 0 `i `uc `i 17  ]
+[; ;ifd_hygiene_maintenance.c: 112: hygiene_ifd_block_timer --;
+"112
+[e -- F140 -> -> 1 `i `ui ]
+[e :U 17 ]
+[; ;ifd_hygiene_maintenance.c: 114: if (hygiene_ifd_block_timer == 0 || force_sudden_block || max_ifd_disp_counter == 5)
+"114
+[e $ ! || || == F140 -> -> 0 `i `ui != -> _force_sudden_block `i -> -> -> 0 `i `uc `i == -> _max_ifd_disp_counter `i -> 5 `i 18  ]
+[; ;ifd_hygiene_maintenance.c: 115: hygiene_sequence = 2;
+"115
+[e = _hygiene_sequence -> -> 2 `i `uc ]
+[e :U 18 ]
+[; ;ifd_hygiene_maintenance.c: 116: break;
+"116
+[e $U 13  ]
+[; ;ifd_hygiene_maintenance.c: 118: case 2:
+"118
+[e :U 19 ]
+[; ;ifd_hygiene_maintenance.c: 119: hygiene_block_sts = IFD_HYGIENE_NOGO;
+"119
+[e = _hygiene_block_sts -> . `E32 1 `uc ]
+[; ;ifd_hygiene_maintenance.c: 120: ifd_reset_block_timer = 50;
+"120
+[e = F141 -> -> 50 `i `ui ]
+[; ;ifd_hygiene_maintenance.c: 121: break;
+"121
+[e $U 13  ]
+[; ;ifd_hygiene_maintenance.c: 123: default:
+"123
+[e :U 20 ]
+[; ;ifd_hygiene_maintenance.c: 124: hygiene_sequence = 0;
+"124
+[e = _hygiene_sequence -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 125: break;
+"125
+[e $U 13  ]
+"126
+}
+[; ;ifd_hygiene_maintenance.c: 126: }
+[e $U 13  ]
+"102
+[e :U 14 ]
+[e [\ _hygiene_sequence , $ -> -> 0 `i `uc 15
+ , $ -> -> 1 `i `uc 16
+ , $ -> -> 2 `i `uc 19
+ 20 ]
+"126
+[e :U 13 ]
+"127
+}
+[; ;ifd_hygiene_maintenance.c: 127: }
+[e $U 21  ]
+"128
+[e :U 12 ]
+[; ;ifd_hygiene_maintenance.c: 128: else
+[; ;ifd_hygiene_maintenance.c: 129: {
+"129
+{
+[; ;ifd_hygiene_maintenance.c: 130: hygiene_sequence = 0;
+"130
+[e = _hygiene_sequence -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 131: hygiene_block_sts = IFD_HYGIENE_GO;
+"131
+[e = _hygiene_block_sts -> . `E32 0 `uc ]
+[; ;ifd_hygiene_maintenance.c: 132: force_sudden_block = 0;
+"132
+[e = _force_sudden_block -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 133: max_ifd_disp_counter = 0;
+"133
+[e = _max_ifd_disp_counter -> -> 0 `i `uc ]
+"134
+}
+[e :U 21 ]
+"135
+}
+[; ;ifd_hygiene_maintenance.c: 134: }
+[; ;ifd_hygiene_maintenance.c: 135: }
+[e $U 22  ]
+"137
+[e :U 11 ]
+[; ;ifd_hygiene_maintenance.c: 137: else
+[; ;ifd_hygiene_maintenance.c: 138: {
+"138
+{
+[; ;ifd_hygiene_maintenance.c: 139: if (ifd_reset_block_timer != 0 && GET_Sw100msTIC())
+"139
+[e $ ! && != F141 -> -> 0 `i `ui != -> ( _GET_Sw100msTIC ..  `i -> -> -> 0 `i `uc `i 23  ]
+[; ;ifd_hygiene_maintenance.c: 140: ifd_reset_block_timer --;
+"140
+[e -- F141 -> -> 1 `i `ui ]
+[e :U 23 ]
+[; ;ifd_hygiene_maintenance.c: 142: if (ifd_reset_block_timer == 0)
+"142
+[e $ ! == F141 -> -> 0 `i `ui 24  ]
+[; ;ifd_hygiene_maintenance.c: 143: {
+"143
+{
+[; ;ifd_hygiene_maintenance.c: 144: hygiene_sequence = 0;
+"144
+[e = _hygiene_sequence -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 145: hygiene_block_sts = IFD_HYGIENE_GO;
+"145
+[e = _hygiene_block_sts -> . `E32 0 `uc ]
+[; ;ifd_hygiene_maintenance.c: 146: force_sudden_block = 0;
+"146
+[e = _force_sudden_block -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 147: enable_hygiene_maintenance = 0;
+"147
+[e = _enable_hygiene_maintenance -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 148: max_ifd_disp_counter = 0;
+"148
+[e = _max_ifd_disp_counter -> -> 0 `i `uc ]
+"149
+}
+[e :U 24 ]
+"150
+}
+[e :U 22 ]
+[; ;ifd_hygiene_maintenance.c: 149: }
+[; ;ifd_hygiene_maintenance.c: 150: }
+[; ;ifd_hygiene_maintenance.c: 151: }
+"151
+[e :UE 10 ]
+}
+"165
+[v _MANTENANCE_msg_get_phase `(uc ~T0 @X0 1 ef ]
+"166
+{
+[; ;ifd_hygiene_maintenance.c: 165: uint8_t MANTENANCE_msg_get_phase()
+[; ;ifd_hygiene_maintenance.c: 166: {
+[e :U _MANTENANCE_msg_get_phase ]
+[f ]
+[; ;ifd_hygiene_maintenance.c: 167: return (maintenance_msg_sts);
+"167
+[e ) _maintenance_msg_sts ]
+[e $UE 25  ]
+[; ;ifd_hygiene_maintenance.c: 168: }
+"168
+[e :UE 25 ]
+}
+"175
+[v _MAINTENANCE_msg_run `(v ~T0 @X0 1 ef ]
+"176
+{
+[; ;ifd_hygiene_maintenance.c: 175: void MAINTENANCE_msg_run()
+[; ;ifd_hygiene_maintenance.c: 176: {
+[e :U _MAINTENANCE_msg_run ]
+[f ]
+"180
+[v F142 `uc ~T0 @X0 -> 20 `i s clean_blink_array ]
+[i F142
+:U ..
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+-> -> 1 `i `uc
+-> -> 0 `i `uc
+..
+]
+"181
+[v F143 `uc ~T0 @X0 1 s clean_blink_phase_timer ]
+[i F143
+-> -> 12 `i `uc
+]
+"182
+[v F144 `uc ~T0 @X0 1 s array_idx ]
+[i F144
+-> -> 0 `i `uc
+]
+[; ;ifd_hygiene_maintenance.c: 180: static uint8_t clean_blink_array[20]= {1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0};
+[; ;ifd_hygiene_maintenance.c: 181: static uint8_t clean_blink_phase_timer = 12;
+[; ;ifd_hygiene_maintenance.c: 182: static uint8_t array_idx = 0;
+[; ;ifd_hygiene_maintenance.c: 184: LED_cler_cfg();
+"184
+[e ( _LED_cler_cfg ..  ]
+[; ;ifd_hygiene_maintenance.c: 186: if (clean_blink_phase_timer != 0 && GET_Sw10msTIC())
+"186
+[e $ ! && != -> F143 `i -> 0 `i != -> ( _GET_Sw10msTIC ..  `i -> -> -> 0 `i `uc `i 27  ]
+[; ;ifd_hygiene_maintenance.c: 187: clean_blink_phase_timer --;
+"187
+[e -- F143 -> -> 1 `i `uc ]
+[e :U 27 ]
+[; ;ifd_hygiene_maintenance.c: 189: LedCfg.status[LED_CLEAN] = clean_blink_array[array_idx];
+"189
+[e = *U + &U . _LedCfg 0 * -> . `E95 5 `ux -> -> # *U &U . _LedCfg 0 `ui `ux *U + &U F142 * -> F144 `ux -> -> # *U &U F142 `ui `ux ]
+[; ;ifd_hygiene_maintenance.c: 191: maintenance_msg_sts = MANTENANCE_MSG_NOT_COMPLETE;
+"191
+[e = _maintenance_msg_sts -> . `E40 0 `uc ]
+[; ;ifd_hygiene_maintenance.c: 193: if (clean_blink_phase_timer == 0)
+"193
+[e $ ! == -> F143 `i -> 0 `i 28  ]
+[; ;ifd_hygiene_maintenance.c: 194: {
+"194
+{
+[; ;ifd_hygiene_maintenance.c: 195: if (array_idx < 20)
+"195
+[e $ ! < -> F144 `i -> 20 `i 29  ]
+[; ;ifd_hygiene_maintenance.c: 196: {
+"196
+{
+[; ;ifd_hygiene_maintenance.c: 197: array_idx ++;
+"197
+[e ++ F144 -> -> 1 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 198: clean_blink_phase_timer = 12;
+"198
+[e = F143 -> -> 12 `i `uc ]
+"199
+}
+[e :U 29 ]
+[; ;ifd_hygiene_maintenance.c: 199: }
+[; ;ifd_hygiene_maintenance.c: 201: if (array_idx == 20)
+"201
+[e $ ! == -> F144 `i -> 20 `i 30  ]
+[; ;ifd_hygiene_maintenance.c: 202: {
+"202
+{
+[; ;ifd_hygiene_maintenance.c: 203: maintenance_msg_sts = MANTENANCE_MSG_COMPLETE;
+"203
+[e = _maintenance_msg_sts -> . `E40 1 `uc ]
+[; ;ifd_hygiene_maintenance.c: 204: array_idx = 0;
+"204
+[e = F144 -> -> 0 `i `uc ]
+[; ;ifd_hygiene_maintenance.c: 205: clean_blink_phase_timer = 12;
+"205
+[e = F143 -> -> 12 `i `uc ]
+"206
+}
+[e :U 30 ]
+"207
+}
+[e :U 28 ]
+[; ;ifd_hygiene_maintenance.c: 206: }
+[; ;ifd_hygiene_maintenance.c: 207: }
+[; ;ifd_hygiene_maintenance.c: 208: }
+"208
+[e :UE 26 ]
+}

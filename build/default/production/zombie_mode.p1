@@ -1,0 +1,176 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"55 system_tic.h
+[v _GET_Sw100msTIC `(uc ~T0 @X0 0 ef ]
+"35 communication.h
+[s S1 `uc 1 `uc 1 `uc 1 `ui 1 `ui 1 `ui 1 `ui 1 ]
+[n S1 . dy_key_status dy_sw_version dy_sw_build dy_ir_rx1_on_adc dy_ir_rx1_off_adc dy_ir_rx2_on_adc dy_ir_rx2_off_adc ]
+"55
+[v _SpiRxBuff `S1 ~T0 @X0 0 e ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;zombie_mode.h: 14: extern uint8_t FunctionRequest;
+[; ;zombie_mode.h: 16: void ZombieModeStimolous (uint8_t UartFunctRqst);
+[; ;zombie_mode.h: 17: void IncamingSpiFnctRqst (uint8_t LcdFnctRqst);
+[; ;zombie_mode.h: 18: void ZombieModeTask (void);
+[; ;system_tic.h: 49: void SYSTEM_TIC_ini();
+[; ;system_tic.h: 50: void SYSTEM_TIC_run();
+[; ;system_tic.h: 52: void SET_master10msTic();
+[; ;system_tic.h: 54: uint8_t GET_Sw10msTIC();
+[; ;system_tic.h: 55: uint8_t GET_Sw100msTIC();
+[; ;system_tic.h: 56: uint8_t GET_Sw200msTIC();
+[; ;system_tic.h: 57: uint8_t GET_Sw500msTIC();
+[; ;system_tic.h: 58: uint8_t GET_Sw1sTIC();
+[; ;system_tic.h: 60: uint8_t GET_system_init_done();
+[; ;communication.h: 24: void InitComm( void );
+[; ;communication.h: 25: void ProcessDisplayMessages( void );
+[; ;communication.h: 34: typedef struct
+[; ;communication.h: 35: {
+[; ;communication.h: 36: uint8_t dy_key_status;
+[; ;communication.h: 37: uint8_t dy_sw_version;
+[; ;communication.h: 38: uint8_t dy_sw_build;
+[; ;communication.h: 39: uint16_t dy_ir_rx1_on_adc;
+[; ;communication.h: 40: uint16_t dy_ir_rx1_off_adc;
+[; ;communication.h: 41: uint16_t dy_ir_rx2_on_adc;
+[; ;communication.h: 42: uint16_t dy_ir_rx2_off_adc;
+[; ;communication.h: 43: }t_spi_rx_buff;
+[; ;communication.h: 46: typedef struct
+[; ;communication.h: 47: {
+[; ;communication.h: 48: uint16_t rq_dy_led_cfg;
+[; ;communication.h: 49: uint8_t rq_dy_ir_rx_enable;
+[; ;communication.h: 50: uint8_t rq_dy_ir_tx_period_ms;
+[; ;communication.h: 51: uint8_t rq_dy_ir_tx_on_time_us;
+[; ;communication.h: 52: }t_spi_tx_buff;
+[; ;communication.h: 55: extern t_spi_rx_buff SpiRxBuff;
+[; ;communication.h: 56: extern t_spi_tx_buff SpiTxBuff;
+[; ;communication.h: 59: uint8_t COMMUNICATION_get_alm();
+"15 zombie_mode.c
+[v _FunctionRequest `uc ~T0 @X0 1 e ]
+[; ;zombie_mode.c: 15: uint8_t FunctionRequest;
+"18
+[v _uart_stimolous `uc ~T0 @X0 1 s ]
+[i _uart_stimolous
+-> -> 0 `i `uc
+]
+[; ;zombie_mode.c: 18: static uint8_t uart_stimolous = 0;
+"19
+[v _zombie_control_time `uc ~T0 @X0 1 s ]
+[i _zombie_control_time
+-> -> 0 `i `uc
+]
+[; ;zombie_mode.c: 19: static uint8_t zombie_control_time = 0;
+"20
+[v _spi_incaming_data `uc ~T0 @X0 1 s ]
+[i _spi_incaming_data
+-> -> 0 `i `uc
+]
+[; ;zombie_mode.c: 20: static uint8_t spi_incaming_data = 0;
+"28
+[v _ZombieModeStimolous `(v ~T0 @X0 1 ef1`uc ]
+"29
+{
+[; ;zombie_mode.c: 28: void ZombieModeStimolous (uint8_t UartFunctRqst)
+[; ;zombie_mode.c: 29: {
+[e :U _ZombieModeStimolous ]
+"28
+[v _UartFunctRqst `uc ~T0 @X0 1 r1 ]
+"29
+[f ]
+[; ;zombie_mode.c: 30: uart_stimolous = UartFunctRqst;
+"30
+[e = _uart_stimolous _UartFunctRqst ]
+[; ;zombie_mode.c: 31: zombie_control_time = 10;
+"31
+[e = _zombie_control_time -> -> 10 `i `uc ]
+[; ;zombie_mode.c: 32: }
+"32
+[e :UE 3 ]
+}
+"40
+[v _IncamingSpiFnctRqst `(v ~T0 @X0 1 ef1`uc ]
+"41
+{
+[; ;zombie_mode.c: 40: void IncamingSpiFnctRqst (uint8_t LcdFnctRqst)
+[; ;zombie_mode.c: 41: {
+[e :U _IncamingSpiFnctRqst ]
+"40
+[v _LcdFnctRqst `uc ~T0 @X0 1 r1 ]
+"41
+[f ]
+[; ;zombie_mode.c: 42: spi_incaming_data = LcdFnctRqst;
+"42
+[e = _spi_incaming_data _LcdFnctRqst ]
+[; ;zombie_mode.c: 43: }
+"43
+[e :UE 4 ]
+}
+"51
+[v _ZombieModeTask `(v ~T0 @X0 1 ef ]
+"52
+{
+[; ;zombie_mode.c: 51: void ZombieModeTask(void)
+[; ;zombie_mode.c: 52: {
+[e :U _ZombieModeTask ]
+[f ]
+[; ;zombie_mode.c: 53: if (zombie_control_time != 0 && GET_Sw100msTIC())
+"53
+[e $ ! && != -> _zombie_control_time `i -> 0 `i != -> ( _GET_Sw100msTIC ..  `i -> -> -> 0 `i `uc `i 6  ]
+[; ;zombie_mode.c: 54: zombie_control_time --;
+"54
+[e -- _zombie_control_time -> -> 1 `i `uc ]
+[e :U 6 ]
+[; ;zombie_mode.c: 57: if (zombie_control_time != 0)
+"57
+[e $ ! != -> _zombie_control_time `i -> 0 `i 7  ]
+[; ;zombie_mode.c: 58: {
+"58
+{
+[; ;zombie_mode.c: 60: SpiRxBuff.dy_key_status = ((uart_stimolous & 0x07) | spi_incaming_data );
+"60
+[e = . _SpiRxBuff 0 -> | & -> _uart_stimolous `i -> 7 `i -> _spi_incaming_data `i `uc ]
+"61
+}
+[; ;zombie_mode.c: 61: }
+[e $U 8  ]
+"63
+[e :U 7 ]
+[; ;zombie_mode.c: 63: else
+[; ;zombie_mode.c: 64: {
+"64
+{
+[; ;zombie_mode.c: 66: SpiRxBuff.dy_key_status = spi_incaming_data;
+"66
+[e = . _SpiRxBuff 0 _spi_incaming_data ]
+"67
+}
+[e :U 8 ]
+[; ;zombie_mode.c: 67: }
+[; ;zombie_mode.c: 68: }
+"68
+[e :UE 5 ]
+}

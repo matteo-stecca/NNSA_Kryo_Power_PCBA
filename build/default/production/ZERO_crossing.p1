@@ -1,0 +1,298 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"17 ZERO_crossing.c
+[c E44 0 1 2 3 .. ]
+[n E44 . IN_PROGRESS DONE2 FREQ_ERROR FR_ACQ_LAST_ITEM  ]
+"28
+[c E50 1 2 3 .. ]
+[n E50 . HZ_50 HZ_60 HZ_LAST_ITEM  ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;ZERO_crossing.h: 29: inline void ZEROX_get_freq_time(uint16_t event_time);
+[; ;ZERO_crossing.h: 30: inline void ZEROX_set_slope (uint8_t slope_polarity);
+[; ;ZERO_crossing.h: 32: uint8_t ZEROX_get_frq_acq_status();
+[; ;ZERO_crossing.h: 33: uint8_t ZEROX_get_slope ();
+[; ;ZERO_crossing.h: 34: uint8_t ZEROX_get_system_freq();
+[; ;ZERO_crossing.h: 36: typedef enum
+[; ;ZERO_crossing.h: 37: {
+[; ;ZERO_crossing.h: 38: SLOPE_RISE = 1,
+[; ;ZERO_crossing.h: 39: SLOPE_FALL,
+[; ;ZERO_crossing.h: 40: SLOPE_ERROR,
+[; ;ZERO_crossing.h: 42: SLOPE_LAST_ITEM,
+[; ;ZERO_crossing.h: 43: }e_slope;
+[; ;ZERO_crossing.h: 45: typedef enum
+[; ;ZERO_crossing.h: 46: {
+[; ;ZERO_crossing.h: 47: IN_PROGRESS = 0,
+[; ;ZERO_crossing.h: 48: DONE2,
+[; ;ZERO_crossing.h: 49: FREQ_ERROR,
+[; ;ZERO_crossing.h: 51: FR_ACQ_LAST_ITEM,
+[; ;ZERO_crossing.h: 52: }e_fq_acq;
+[; ;ZERO_crossing.h: 54: typedef enum
+[; ;ZERO_crossing.h: 55: {
+[; ;ZERO_crossing.h: 56: HZ_50 = 1,
+[; ;ZERO_crossing.h: 57: HZ_60,
+[; ;ZERO_crossing.h: 59: HZ_LAST_ITEM,
+[; ;ZERO_crossing.h: 61: }e_system_fq;
+[; ;Debug.h: 2: extern unsigned char char_var_dbg1;
+[; ;Debug.h: 3: extern unsigned char char_var_dbg2;
+[; ;Debug.h: 4: extern unsigned char char_var_dbg3;
+[; ;Debug.h: 5: extern unsigned char char_var_dbg4;
+[; ;Debug.h: 6: extern unsigned int int_var_dbg;
+[; ;Debug.h: 7: extern unsigned int int_var_dbg1;
+[; ;Debug.h: 8: extern unsigned int int_var_dbg2;
+[; ;Debug.h: 9: extern unsigned long long_var_dbg1;
+[; ;Debug.h: 10: extern unsigned long long_var_dbg2;
+[; ;Debug.h: 11: extern unsigned long long_var_dbg3;
+"5 ZERO_crossing.c
+[v _slope `uc ~T0 @X0 1 e ]
+[; ;ZERO_crossing.c: 5: uint8_t slope;
+"6
+[v _freq_acq_status `uc ~T0 @X0 1 e ]
+[; ;ZERO_crossing.c: 6: uint8_t freq_acq_status;
+"7
+[v _system_frequency `uc ~T0 @X0 1 e ]
+[; ;ZERO_crossing.c: 7: uint8_t system_frequency;
+[v F31 `(v ~T0 @X0 1 tf1`ui ]
+"9
+[v _ZEROX_get_freq_time `TF31 ~T0 @X0 1 e ]
+"10
+{
+[; ;ZERO_crossing.c: 9: inline void ZEROX_get_freq_time(uint16_t event_time)
+[; ;ZERO_crossing.c: 10: {
+[e :U _ZEROX_get_freq_time ]
+"9
+[v _event_time `ui ~T0 @X0 1 r1 ]
+"10
+[f ]
+"13
+[v F70 `ui ~T0 @X0 1 s appoggio ]
+"14
+[v F71 `uc ~T0 @X0 1 s hz_50_ok_counter ]
+"15
+[v F72 `uc ~T0 @X0 1 s hz_60_ok_counter ]
+[; ;ZERO_crossing.c: 13: static uint16_t appoggio;
+[; ;ZERO_crossing.c: 14: static uint8_t hz_50_ok_counter;
+[; ;ZERO_crossing.c: 15: static uint8_t hz_60_ok_counter;
+[; ;ZERO_crossing.c: 17: if (freq_acq_status != DONE2)
+"17
+[e $ ! != -> _freq_acq_status `i -> . `E44 1 `i 2  ]
+[; ;ZERO_crossing.c: 18: {
+"18
+{
+[; ;ZERO_crossing.c: 19: if (event_time <= 10500 && event_time >= 9500)
+"19
+[e $ ! && <= _event_time -> -> 10500 `i `ui >= _event_time -> -> 9500 `i `ui 3  ]
+[; ;ZERO_crossing.c: 20: {
+"20
+{
+[; ;ZERO_crossing.c: 21: if (hz_50_ok_counter < 5)
+"21
+[e $ ! < -> F71 `i -> 5 `i 4  ]
+[; ;ZERO_crossing.c: 22: {
+"22
+{
+[; ;ZERO_crossing.c: 23: freq_acq_status = IN_PROGRESS;
+"23
+[e = _freq_acq_status -> . `E44 0 `uc ]
+[; ;ZERO_crossing.c: 24: hz_50_ok_counter ++;
+"24
+[e ++ F71 -> -> 1 `i `uc ]
+"25
+}
+[; ;ZERO_crossing.c: 25: }
+[e $U 5  ]
+"26
+[e :U 4 ]
+[; ;ZERO_crossing.c: 26: else
+[; ;ZERO_crossing.c: 27: {
+"27
+{
+[; ;ZERO_crossing.c: 28: system_frequency = HZ_50;
+"28
+[e = _system_frequency -> . `E50 0 `uc ]
+[; ;ZERO_crossing.c: 29: freq_acq_status = DONE2;
+"29
+[e = _freq_acq_status -> . `E44 1 `uc ]
+"30
+}
+[e :U 5 ]
+"31
+}
+[; ;ZERO_crossing.c: 30: }
+[; ;ZERO_crossing.c: 31: }
+[e $U 6  ]
+"32
+[e :U 3 ]
+[; ;ZERO_crossing.c: 32: else
+[; ;ZERO_crossing.c: 33: {
+"33
+{
+[; ;ZERO_crossing.c: 34: hz_50_ok_counter = 0;
+"34
+[e = F71 -> -> 0 `i `uc ]
+"35
+}
+[e :U 6 ]
+[; ;ZERO_crossing.c: 35: }
+[; ;ZERO_crossing.c: 37: if (event_time <= 8715 && event_time >= 7900)
+"37
+[e $ ! && <= _event_time -> -> 8715 `i `ui >= _event_time -> -> 7900 `i `ui 7  ]
+[; ;ZERO_crossing.c: 38: {
+"38
+{
+[; ;ZERO_crossing.c: 39: if (hz_60_ok_counter < 5)
+"39
+[e $ ! < -> F72 `i -> 5 `i 8  ]
+[; ;ZERO_crossing.c: 40: {
+"40
+{
+[; ;ZERO_crossing.c: 41: freq_acq_status = IN_PROGRESS;
+"41
+[e = _freq_acq_status -> . `E44 0 `uc ]
+[; ;ZERO_crossing.c: 42: hz_60_ok_counter ++;
+"42
+[e ++ F72 -> -> 1 `i `uc ]
+"43
+}
+[; ;ZERO_crossing.c: 43: }
+[e $U 9  ]
+"44
+[e :U 8 ]
+[; ;ZERO_crossing.c: 44: else
+[; ;ZERO_crossing.c: 45: {
+"45
+{
+[; ;ZERO_crossing.c: 46: system_frequency = HZ_60;
+"46
+[e = _system_frequency -> . `E50 1 `uc ]
+[; ;ZERO_crossing.c: 47: freq_acq_status = DONE2;
+"47
+[e = _freq_acq_status -> . `E44 1 `uc ]
+"48
+}
+[e :U 9 ]
+"49
+}
+[; ;ZERO_crossing.c: 48: }
+[; ;ZERO_crossing.c: 49: }
+[e $U 10  ]
+"50
+[e :U 7 ]
+[; ;ZERO_crossing.c: 50: else
+[; ;ZERO_crossing.c: 51: {
+"51
+{
+[; ;ZERO_crossing.c: 52: hz_60_ok_counter = 0;
+"52
+[e = F72 -> -> 0 `i `uc ]
+"53
+}
+[e :U 10 ]
+"54
+}
+[e :U 2 ]
+[; ;ZERO_crossing.c: 53: }
+[; ;ZERO_crossing.c: 54: }
+[; ;ZERO_crossing.c: 57: if (hz_60_ok_counter == 0 && hz_50_ok_counter == 0)
+"57
+[e $ ! && == -> F72 `i -> 0 `i == -> F71 `i -> 0 `i 11  ]
+[; ;ZERO_crossing.c: 58: freq_acq_status = FREQ_ERROR;
+"58
+[e = _freq_acq_status -> . `E44 2 `uc ]
+[e :U 11 ]
+[; ;ZERO_crossing.c: 60: }
+"60
+[e :UE 1 ]
+}
+[v F34 `(v ~T0 @X0 1 tf1`uc ]
+"62
+[v _ZEROX_set_slope `TF34 ~T0 @X0 1 e ]
+"63
+{
+[; ;ZERO_crossing.c: 62: inline inline void ZEROX_set_slope (uint8_t slope_polarity)
+[; ;ZERO_crossing.c: 63: {
+[e :U _ZEROX_set_slope ]
+"62
+[v _slope_polarity `uc ~T0 @X0 1 r1 ]
+"63
+[f ]
+[; ;ZERO_crossing.c: 64: slope = slope_polarity;
+"64
+[e = _slope _slope_polarity ]
+[; ;ZERO_crossing.c: 65: }
+"65
+[e :UE 12 ]
+}
+"67
+[v _ZEROX_get_frq_acq_status `(uc ~T0 @X0 1 ef ]
+"68
+{
+[; ;ZERO_crossing.c: 67: uint8_t ZEROX_get_frq_acq_status()
+[; ;ZERO_crossing.c: 68: {
+[e :U _ZEROX_get_frq_acq_status ]
+[f ]
+[; ;ZERO_crossing.c: 69: return (freq_acq_status);
+"69
+[e ) _freq_acq_status ]
+[e $UE 13  ]
+[; ;ZERO_crossing.c: 70: }
+"70
+[e :UE 13 ]
+}
+"72
+[v _ZEROX_get_slope `(uc ~T0 @X0 1 ef ]
+"73
+{
+[; ;ZERO_crossing.c: 72: uint8_t ZEROX_get_slope ()
+[; ;ZERO_crossing.c: 73: {
+[e :U _ZEROX_get_slope ]
+[f ]
+[; ;ZERO_crossing.c: 74: return (slope);
+"74
+[e ) _slope ]
+[e $UE 14  ]
+[; ;ZERO_crossing.c: 75: }
+"75
+[e :UE 14 ]
+}
+"77
+[v _ZEROX_get_system_freq `(uc ~T0 @X0 1 ef ]
+"78
+{
+[; ;ZERO_crossing.c: 77: uint8_t ZEROX_get_system_freq()
+[; ;ZERO_crossing.c: 78: {
+[e :U _ZEROX_get_system_freq ]
+[f ]
+[; ;ZERO_crossing.c: 79: return (system_frequency);
+"79
+[e ) _system_frequency ]
+[e $UE 15  ]
+[; ;ZERO_crossing.c: 80: }
+"80
+[e :UE 15 ]
+}

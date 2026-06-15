@@ -1,0 +1,22 @@
+ build/default/production/auto_off_fnct.d  \
+ build/default/production/auto_off_fnct.p1:  \
+ auto_off_fnct.c  \
+mcc_generated_files/fvr.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+system_power_ranking.h  \
+mcc_generated_files/eusart1.h  \
+mcc_generated_files/device_config.h  \
+system_tic.h  \
+triac_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+click_clack_sound_mng.h  \
+Input_filtering.h  \
+mcc_generated_files/adcc.h  \
+auto_off_fnct.h 

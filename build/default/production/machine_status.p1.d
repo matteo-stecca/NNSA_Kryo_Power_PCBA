@@ -1,0 +1,39 @@
+ build/default/production/machine_status.d  \
+ build/default/production/machine_status.p1:  \
+ machine_status.c  \
+CLEAN_led_mng.h  \
+ui_control_mng.h  \
+visual_mng.h  \
+ALARM_mng.h  \
+mls_manager.h  \
+communication.h  \
+steamer_sustainer.h  \
+Descale_fnct.h  \
+uart_test_mode.h  \
+clean_fnct.h  \
+ifd_hygiene_maintenance.h  \
+fnct_thrmblk_heat_up.h  \
+beverage_preselection.h  \
+thermoblock_mng.h  \
+led_cfg.h  \
+machine_status.h  \
+coffee_fnct.h  \
+emptying_fluid_fnct.h  \
+thermoblock_table.h  \
+parking_fnct.h  \
+fnct_steamer_heat_up.h  \
+menu_fnct.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+steamer_mng.h  \
+model_config.h  \
+statistical_mng.h  \
+eeprom_mng.h  \
+Debug.h  \
+milk_fnct_V2.h  \
+mcc_generated_files/pin_manager.h  \
+Input_filtering.h  \
+click_clack_sound_mng.h  \
+auto_off_fnct.h  \
+machine_ini.h 

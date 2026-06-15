@@ -1,0 +1,311 @@
+
+# 1 "click_clack_sound_mng.c"
+
+# 17 "click_clack_sound_mng.h"
+void CLICK_CLACK_SOUND_ini();
+
+
+void CLICK_CLACK_SOUND_rq_exec();
+
+
+void CLICK_CLACK_SOUND_run();
+
+
+bit CLICK_CLACK_SOUND_get_status();
+typedef enum
+{
+CLICK_CLACK_COMPLETE = 0,
+CLICK_CLACK_ONGOING,
+
+CLICK_CLACK_LAST,
+};
+
+# 13 "C:\Program Files (x86)\Microchip\xc8\v1.45\include\stdint.h"
+typedef signed char int8_t;
+
+# 20
+typedef signed int int16_t;
+
+# 28
+typedef signed short long int int24_t;
+
+# 36
+typedef signed long int int32_t;
+
+# 43
+typedef unsigned char uint8_t;
+
+# 49
+typedef unsigned int uint16_t;
+
+# 56
+typedef unsigned short long int uint24_t;
+
+# 63
+typedef unsigned long int uint32_t;
+
+# 71
+typedef signed char int_least8_t;
+
+# 78
+typedef signed int int_least16_t;
+
+# 90
+typedef signed short long int int_least24_t;
+
+# 98
+typedef signed long int int_least32_t;
+
+# 105
+typedef unsigned char uint_least8_t;
+
+# 111
+typedef unsigned int uint_least16_t;
+
+# 121
+typedef unsigned short long int uint_least24_t;
+
+# 128
+typedef unsigned long int uint_least32_t;
+
+# 137
+typedef signed char int_fast8_t;
+
+# 144
+typedef signed int int_fast16_t;
+
+# 156
+typedef signed short long int int_fast24_t;
+
+# 164
+typedef signed long int int_fast32_t;
+
+# 171
+typedef unsigned char uint_fast8_t;
+
+# 177
+typedef unsigned int uint_fast16_t;
+
+# 187
+typedef unsigned short long int uint_fast24_t;
+
+# 194
+typedef unsigned long int uint_fast32_t;
+
+# 200
+typedef int32_t intmax_t;
+
+
+
+
+typedef uint32_t uintmax_t;
+
+
+
+
+typedef int16_t intptr_t;
+
+
+
+
+typedef uint16_t uintptr_t;
+
+# 49 "system_tic.h"
+void SYSTEM_TIC_ini();
+void SYSTEM_TIC_run();
+
+void SET_master10msTic();
+
+uint8_t GET_Sw10msTIC();
+uint8_t GET_Sw100msTIC();
+uint8_t GET_Sw200msTIC();
+uint8_t GET_Sw500msTIC();
+uint8_t GET_Sw1sTIC();
+
+uint8_t GET_system_init_done();
+
+# 11 "Input_filtering.h"
+void input_filtering (void);
+void RST_key_status();
+
+
+union byte_split
+{
+unsigned char entire_byte;
+
+struct s_bit
+{
+unsigned char bit_member0:1;
+unsigned char bit_member1:1;
+unsigned char bit_member2:1;
+unsigned char bit_member3:1;
+unsigned char bit_member4:1;
+unsigned char bit_member5:1;
+unsigned char bit_member6:1;
+unsigned char bit_member7:1;
+}s_bit;
+};
+
+
+
+extern union byte_split actual_keys;
+
+# 51
+extern union byte_split Transition_keys;
+
+# 68
+extern union byte_split Prg_keys;
+
+# 113
+uint8_t GET_ext_sw_combo();
+
+typedef enum
+{
+IFD_CARAFE = 0,
+DESC_WATER_PIPE,
+NO_ACCESSORIES,
+
+LAST_COMBO
+}e_get_ext_sw_combo;
+
+# 15 "triac_mng.h"
+void TRIAC_mng_ini ();
+
+# 22
+void TRIAC_rq_all_off ();
+
+# 28
+void TRIAC_heater_power_idx (uint8_t h_idx);
+
+# 35
+void TRIAC_steamer_power_idx (uint8_t s_idx);
+
+# 42
+void TRIAC_ev_water_mode (uint8_t rq_status);
+
+# 49
+void TRIAC_ev_steam_mode (uint8_t rq_status);
+
+# 56
+void TRIAC_ev_combo_mode (uint8_t rq_ev_combo);
+typedef enum
+{
+EV_COMBO_NONE = 0,
+EV_COMBO_ONLY_WATER,
+EV_COMBO_ONLY_STEAM,
+EV_COMBO_WATER_AND_STEAM,
+
+EV_COMBO_LAST_ITEM
+}ev_combo;
+
+# 73
+void TRIAC_water_pump_config (uint8_t enable_cmd, uint8_t pulse_mode, uint8_t on_wave, uint8_t off_wave);
+
+typedef enum
+{
+PUMP_OFF = 0,
+PUMP_ON,
+
+PUMP_ENABLE_LAST_ITEM,
+}e_pump_enable;
+
+# 87
+uint8_t TRIAC_pump_get_mode();
+
+typedef enum
+{
+PUMP_FULL_MODE = 0,
+PUMP_PULSE_MODE,
+
+PUMP_LAST_ITEM,
+}e_pump_pulse_mode;
+
+
+typedef enum
+{
+POW_0PC = 0,
+POW_20PC,
+POW_40PC,
+POW_50PC,
+POW_60PC,
+POW_80PC,
+POW_100PC,
+
+LAST_POW_ITEM
+}e_power_percent_value;
+
+# 117
+void TRIAC_mng ();
+
+# 122
+uint8_t TRIAC_get_current_status();
+
+# 127
+bit TRIAC_get_heater_status();
+bit TRIAC_get_steamer_status();
+bit TRIAC_get_pump_status();
+bit TRIAC_get_ev_steam_status();
+bit TRIAC_get_ev_water_status();
+
+# 10 "click_clack_sound_mng.c"
+bit do_a_click_clack;
+uint8_t click_clack_sequence;
+
+# 16
+void CLICK_CLACK_SOUND_ini()
+{
+click_clack_sequence = 0;
+}
+
+# 24
+void CLICK_CLACK_SOUND_rq_exec()
+{
+do_a_click_clack = 1;
+}
+
+# 32
+bit CLICK_CLACK_SOUND_get_status()
+{
+if (do_a_click_clack == 1) return (CLICK_CLACK_ONGOING);
+else return (CLICK_CLACK_COMPLETE);
+}
+
+# 42
+void CLICK_CLACK_SOUND_run()
+{
+
+
+
+
+static uint8_t ev_click_clack_timer;
+
+switch (click_clack_sequence)
+{
+case 0:
+if (do_a_click_clack == 1)
+{
+click_clack_sequence = 1;
+ev_click_clack_timer = 2;
+}
+break;
+
+case 1:
+if (ev_click_clack_timer != 0 && GET_Sw100msTIC())
+ev_click_clack_timer --;
+
+if (ev_click_clack_timer != 0)
+TRIAC_ev_combo_mode(EV_COMBO_ONLY_WATER);
+else
+{
+TRIAC_ev_combo_mode(EV_COMBO_NONE);
+click_clack_sequence = 0;
+do_a_click_clack = 0;
+}
+break;
+
+default:
+click_clack_sequence = 0;
+break;
+}
+}
+

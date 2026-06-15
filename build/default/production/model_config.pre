@@ -1,0 +1,299 @@
+
+# 1 "model_config.c"
+
+# 13 "C:\Program Files (x86)\Microchip\xc8\v1.45\include\stdint.h"
+typedef signed char int8_t;
+
+# 20
+typedef signed int int16_t;
+
+# 28
+typedef signed short long int int24_t;
+
+# 36
+typedef signed long int int32_t;
+
+# 43
+typedef unsigned char uint8_t;
+
+# 49
+typedef unsigned int uint16_t;
+
+# 56
+typedef unsigned short long int uint24_t;
+
+# 63
+typedef unsigned long int uint32_t;
+
+# 71
+typedef signed char int_least8_t;
+
+# 78
+typedef signed int int_least16_t;
+
+# 90
+typedef signed short long int int_least24_t;
+
+# 98
+typedef signed long int int_least32_t;
+
+# 105
+typedef unsigned char uint_least8_t;
+
+# 111
+typedef unsigned int uint_least16_t;
+
+# 121
+typedef unsigned short long int uint_least24_t;
+
+# 128
+typedef unsigned long int uint_least32_t;
+
+# 137
+typedef signed char int_fast8_t;
+
+# 144
+typedef signed int int_fast16_t;
+
+# 156
+typedef signed short long int int_fast24_t;
+
+# 164
+typedef signed long int int_fast32_t;
+
+# 171
+typedef unsigned char uint_fast8_t;
+
+# 177
+typedef unsigned int uint_fast16_t;
+
+# 187
+typedef unsigned short long int uint_fast24_t;
+
+# 194
+typedef unsigned long int uint_fast32_t;
+
+# 200
+typedef int32_t intmax_t;
+
+
+
+
+typedef uint32_t uintmax_t;
+
+
+
+
+typedef int16_t intptr_t;
+
+
+
+
+typedef uint16_t uintptr_t;
+
+# 44 "model_config.h"
+void MODEL_CFG_run();
+
+typedef struct
+{
+uint16_t thrblk_heatup_cold_sp;
+uint16_t thrblk_heatup_warm_sp;
+uint16_t thrblk_rtu_sp;
+uint16_t thrblk_short_disp_sp;
+uint16_t thrblk_norm_disp_sp;
+uint16_t thrblk_long_disp_sp;
+uint16_t thrblk_disp_sp_trim;
+uint16_t thrblk_disp_sp_trim_60Hz;
+uint16_t thrblk_boost_short;
+uint16_t thrblk_boost_normal;
+uint16_t thrblk_boost_long;
+uint16_t thrblk_bst_1st_long_cold;
+uint16_t thrblk_bst_1st_cold;
+uint16_t thrblk_sustain_40pulses_esp;
+uint16_t thrblk_sustain_40pulses_shrt;
+
+}t_s_model_cfg;
+
+extern t_s_model_cfg model_cfg;
+
+# 29 "ZERO_crossing.h"
+inline void ZEROX_get_freq_time(uint16_t event_time);
+inline void ZEROX_set_slope (uint8_t slope_polarity);
+
+uint8_t ZEROX_get_frq_acq_status();
+uint8_t ZEROX_get_slope ();
+uint8_t ZEROX_get_system_freq();
+
+typedef enum
+{
+SLOPE_RISE = 1,
+SLOPE_FALL,
+SLOPE_ERROR,
+
+SLOPE_LAST_ITEM,
+}e_slope;
+
+typedef enum
+{
+IN_PROGRESS = 0,
+DONE2,
+FREQ_ERROR,
+
+FR_ACQ_LAST_ITEM,
+}e_fq_acq;
+
+typedef enum
+{
+HZ_50 = 1,
+HZ_60,
+
+HZ_LAST_ITEM,
+
+}e_system_fq;
+
+# 18 "system_power_ranking.h"
+void SYS_POW_RANK_init ();
+
+uint8_t SYS_POW_RANK_get_class ();
+typedef enum
+{
+SYSTEM_NORMAL_POWER = 1,
+SYSTEM_LOW_POWER,
+SYSTEM_HIGH_POWER,
+SYSTEM_AB_NORMAL_POWER,
+
+LAST_POWER_VALUE
+}e_sys_pow_ranking;
+
+uint16_t SYS_POW_RANK_get_peak_value();
+void SYS_POW_RANK_run ();
+
+void SYS_POW_RANK_ee ();
+
+# 15 "model_config.c"
+t_s_model_cfg model_cfg;
+
+void MODEL_CFG_run()
+{
+
+if(ZEROX_get_frq_acq_status() == DONE2)
+{
+switch (SYS_POW_RANK_get_class())
+{
+case SYSTEM_LOW_POWER:
+model_cfg.thrblk_heatup_cold_sp = 569;
+model_cfg.thrblk_heatup_warm_sp = 538;
+model_cfg.thrblk_rtu_sp = 569;
+
+model_cfg.thrblk_short_disp_sp = 538;
+model_cfg.thrblk_norm_disp_sp = 538;
+model_cfg.thrblk_long_disp_sp = 553;
+
+model_cfg.thrblk_disp_sp_trim = 530;
+model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+
+model_cfg.thrblk_boost_short = 553;
+model_cfg.thrblk_boost_normal = 553;
+model_cfg.thrblk_boost_long = 553;
+
+model_cfg.thrblk_sustain_40pulses_esp = 553;
+model_cfg.thrblk_sustain_40pulses_shrt = 553;
+
+model_cfg.thrblk_bst_1st_long_cold = 553;
+model_cfg.thrblk_bst_1st_cold = 553;
+break;
+
+case SYSTEM_NORMAL_POWER:
+model_cfg.thrblk_heatup_cold_sp = 569;
+model_cfg.thrblk_heatup_warm_sp = 538;
+model_cfg.thrblk_rtu_sp = 569;
+
+model_cfg.thrblk_short_disp_sp = 538;
+model_cfg.thrblk_norm_disp_sp = 538;
+model_cfg.thrblk_long_disp_sp = 553;
+
+model_cfg.thrblk_disp_sp_trim = 530;
+model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+
+model_cfg.thrblk_boost_short = 553;
+model_cfg.thrblk_boost_normal = 553;
+model_cfg.thrblk_boost_long = 553;
+
+model_cfg.thrblk_sustain_40pulses_esp = 553;
+model_cfg.thrblk_sustain_40pulses_shrt = 553;
+
+model_cfg.thrblk_bst_1st_long_cold = 553;
+model_cfg.thrblk_bst_1st_cold = 553;
+break;
+
+case SYSTEM_HIGH_POWER:
+model_cfg.thrblk_heatup_cold_sp = 569;
+model_cfg.thrblk_heatup_warm_sp = 538;
+model_cfg.thrblk_rtu_sp = 569;
+
+model_cfg.thrblk_short_disp_sp = 538;
+model_cfg.thrblk_norm_disp_sp = 538;
+model_cfg.thrblk_long_disp_sp = 553;
+
+model_cfg.thrblk_disp_sp_trim = 530;
+model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+
+model_cfg.thrblk_boost_short = 553;
+model_cfg.thrblk_boost_normal = 553;
+model_cfg.thrblk_boost_long = 553;
+
+model_cfg.thrblk_sustain_40pulses_esp = 553;
+model_cfg.thrblk_sustain_40pulses_shrt = 553;
+
+model_cfg.thrblk_bst_1st_long_cold = 553;
+model_cfg.thrblk_bst_1st_cold = 553;
+break;
+
+case SYSTEM_AB_NORMAL_POWER:
+model_cfg.thrblk_heatup_cold_sp = 569;
+model_cfg.thrblk_heatup_warm_sp = 538;
+model_cfg.thrblk_rtu_sp = 569;
+
+model_cfg.thrblk_short_disp_sp = 538;
+model_cfg.thrblk_norm_disp_sp = 538;
+model_cfg.thrblk_long_disp_sp = 553;
+
+model_cfg.thrblk_disp_sp_trim = 530;
+model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+
+model_cfg.thrblk_boost_short = 569;
+model_cfg.thrblk_boost_normal = 569;
+model_cfg.thrblk_boost_long = 569;
+
+model_cfg.thrblk_sustain_40pulses_esp = 591;
+model_cfg.thrblk_sustain_40pulses_shrt = 591;
+
+model_cfg.thrblk_bst_1st_long_cold = 569;
+model_cfg.thrblk_bst_1st_cold = 569;
+break;
+
+default:
+model_cfg.thrblk_heatup_cold_sp = 569;
+model_cfg.thrblk_heatup_warm_sp = 538;
+model_cfg.thrblk_rtu_sp = 569;
+
+model_cfg.thrblk_short_disp_sp = 538;
+model_cfg.thrblk_norm_disp_sp = 538;
+model_cfg.thrblk_long_disp_sp = 553;
+
+model_cfg.thrblk_disp_sp_trim = 530;
+model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+
+model_cfg.thrblk_boost_short = 553;
+model_cfg.thrblk_boost_normal = 553;
+model_cfg.thrblk_boost_long = 553;
+
+model_cfg.thrblk_sustain_40pulses_esp = 553;
+model_cfg.thrblk_sustain_40pulses_shrt = 553;
+
+model_cfg.thrblk_bst_1st_long_cold = 553;
+model_cfg.thrblk_bst_1st_cold = 553;
+break;
+}
+}
+}

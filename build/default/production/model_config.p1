@@ -1,0 +1,399 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"47 model_config.h
+[s S1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 `ui 1 ]
+[n S1 . thrblk_heatup_cold_sp thrblk_heatup_warm_sp thrblk_rtu_sp thrblk_short_disp_sp thrblk_norm_disp_sp thrblk_long_disp_sp thrblk_disp_sp_trim thrblk_disp_sp_trim_60Hz thrblk_boost_short thrblk_boost_normal thrblk_boost_long thrblk_bst_1st_long_cold thrblk_bst_1st_cold thrblk_sustain_40pulses_esp thrblk_sustain_40pulses_shrt ]
+"32 ZERO_crossing.h
+[v _ZEROX_get_frq_acq_status `(uc ~T0 @X0 0 ef ]
+"20 model_config.c
+[c E63 0 1 2 3 .. ]
+[n E63 . IN_PROGRESS DONE2 FREQ_ERROR FR_ACQ_LAST_ITEM  ]
+"20 system_power_ranking.h
+[v _SYS_POW_RANK_get_class `(uc ~T0 @X0 0 ef ]
+"22 model_config.c
+[c E76 1 2 3 4 5 .. ]
+[n E76 . SYSTEM_NORMAL_POWER SYSTEM_LOW_POWER SYSTEM_HIGH_POWER SYSTEM_AB_NORMAL_POWER LAST_POWER_VALUE  ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;model_config.h: 44: void MODEL_CFG_run();
+[; ;model_config.h: 46: typedef struct
+[; ;model_config.h: 47: {
+[; ;model_config.h: 48: uint16_t thrblk_heatup_cold_sp;
+[; ;model_config.h: 49: uint16_t thrblk_heatup_warm_sp;
+[; ;model_config.h: 50: uint16_t thrblk_rtu_sp;
+[; ;model_config.h: 51: uint16_t thrblk_short_disp_sp;
+[; ;model_config.h: 52: uint16_t thrblk_norm_disp_sp;
+[; ;model_config.h: 53: uint16_t thrblk_long_disp_sp;
+[; ;model_config.h: 54: uint16_t thrblk_disp_sp_trim;
+[; ;model_config.h: 55: uint16_t thrblk_disp_sp_trim_60Hz;
+[; ;model_config.h: 56: uint16_t thrblk_boost_short;
+[; ;model_config.h: 57: uint16_t thrblk_boost_normal;
+[; ;model_config.h: 58: uint16_t thrblk_boost_long;
+[; ;model_config.h: 59: uint16_t thrblk_bst_1st_long_cold;
+[; ;model_config.h: 60: uint16_t thrblk_bst_1st_cold;
+[; ;model_config.h: 61: uint16_t thrblk_sustain_40pulses_esp;
+[; ;model_config.h: 62: uint16_t thrblk_sustain_40pulses_shrt;
+[; ;model_config.h: 64: }t_s_model_cfg;
+[; ;model_config.h: 66: extern t_s_model_cfg model_cfg;
+[; ;ZERO_crossing.h: 29: inline void ZEROX_get_freq_time(uint16_t event_time);
+[; ;ZERO_crossing.h: 30: inline void ZEROX_set_slope (uint8_t slope_polarity);
+[; ;ZERO_crossing.h: 32: uint8_t ZEROX_get_frq_acq_status();
+[; ;ZERO_crossing.h: 33: uint8_t ZEROX_get_slope ();
+[; ;ZERO_crossing.h: 34: uint8_t ZEROX_get_system_freq();
+[; ;ZERO_crossing.h: 36: typedef enum
+[; ;ZERO_crossing.h: 37: {
+[; ;ZERO_crossing.h: 38: SLOPE_RISE = 1,
+[; ;ZERO_crossing.h: 39: SLOPE_FALL,
+[; ;ZERO_crossing.h: 40: SLOPE_ERROR,
+[; ;ZERO_crossing.h: 42: SLOPE_LAST_ITEM,
+[; ;ZERO_crossing.h: 43: }e_slope;
+[; ;ZERO_crossing.h: 45: typedef enum
+[; ;ZERO_crossing.h: 46: {
+[; ;ZERO_crossing.h: 47: IN_PROGRESS = 0,
+[; ;ZERO_crossing.h: 48: DONE2,
+[; ;ZERO_crossing.h: 49: FREQ_ERROR,
+[; ;ZERO_crossing.h: 51: FR_ACQ_LAST_ITEM,
+[; ;ZERO_crossing.h: 52: }e_fq_acq;
+[; ;ZERO_crossing.h: 54: typedef enum
+[; ;ZERO_crossing.h: 55: {
+[; ;ZERO_crossing.h: 56: HZ_50 = 1,
+[; ;ZERO_crossing.h: 57: HZ_60,
+[; ;ZERO_crossing.h: 59: HZ_LAST_ITEM,
+[; ;ZERO_crossing.h: 61: }e_system_fq;
+[; ;system_power_ranking.h: 18: void SYS_POW_RANK_init ();
+[; ;system_power_ranking.h: 20: uint8_t SYS_POW_RANK_get_class ();
+[; ;system_power_ranking.h: 21: typedef enum
+[; ;system_power_ranking.h: 22: {
+[; ;system_power_ranking.h: 23: SYSTEM_NORMAL_POWER = 1,
+[; ;system_power_ranking.h: 24: SYSTEM_LOW_POWER,
+[; ;system_power_ranking.h: 25: SYSTEM_HIGH_POWER,
+[; ;system_power_ranking.h: 26: SYSTEM_AB_NORMAL_POWER,
+[; ;system_power_ranking.h: 28: LAST_POWER_VALUE
+[; ;system_power_ranking.h: 29: }e_sys_pow_ranking;
+[; ;system_power_ranking.h: 31: uint16_t SYS_POW_RANK_get_peak_value();
+[; ;system_power_ranking.h: 32: void SYS_POW_RANK_run ();
+[; ;system_power_ranking.h: 34: void SYS_POW_RANK_ee ();
+"15 model_config.c
+[v _model_cfg `S1 ~T0 @X0 1 e ]
+[; ;model_config.c: 15: t_s_model_cfg model_cfg;
+"17
+[v _MODEL_CFG_run `(v ~T0 @X0 1 ef ]
+"18
+{
+[; ;model_config.c: 17: void MODEL_CFG_run()
+[; ;model_config.c: 18: {
+[e :U _MODEL_CFG_run ]
+[f ]
+[; ;model_config.c: 20: if(ZEROX_get_frq_acq_status() == DONE2)
+"20
+[e $ ! == -> ( _ZEROX_get_frq_acq_status ..  `i -> . `E63 1 `i 3  ]
+[; ;model_config.c: 21: {
+"21
+{
+[; ;model_config.c: 22: switch (SYS_POW_RANK_get_class())
+"22
+[e $U 5  ]
+[; ;model_config.c: 23: {
+"23
+{
+[; ;model_config.c: 24: case SYSTEM_LOW_POWER:
+"24
+[e :U 6 ]
+[; ;model_config.c: 25: model_cfg.thrblk_heatup_cold_sp = 569;
+"25
+[e = . _model_cfg 0 -> -> 569 `i `ui ]
+[; ;model_config.c: 26: model_cfg.thrblk_heatup_warm_sp = 538;
+"26
+[e = . _model_cfg 1 -> -> 538 `i `ui ]
+[; ;model_config.c: 27: model_cfg.thrblk_rtu_sp = 569;
+"27
+[e = . _model_cfg 2 -> -> 569 `i `ui ]
+[; ;model_config.c: 29: model_cfg.thrblk_short_disp_sp = 538;
+"29
+[e = . _model_cfg 3 -> -> 538 `i `ui ]
+[; ;model_config.c: 30: model_cfg.thrblk_norm_disp_sp = 538;
+"30
+[e = . _model_cfg 4 -> -> 538 `i `ui ]
+[; ;model_config.c: 31: model_cfg.thrblk_long_disp_sp = 553;
+"31
+[e = . _model_cfg 5 -> -> 553 `i `ui ]
+[; ;model_config.c: 33: model_cfg.thrblk_disp_sp_trim = 530;
+"33
+[e = . _model_cfg 6 -> -> 530 `i `ui ]
+[; ;model_config.c: 34: model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+"34
+[e = . _model_cfg 7 -> -> 530 `i `ui ]
+[; ;model_config.c: 36: model_cfg.thrblk_boost_short = 553;
+"36
+[e = . _model_cfg 8 -> -> 553 `i `ui ]
+[; ;model_config.c: 37: model_cfg.thrblk_boost_normal = 553;
+"37
+[e = . _model_cfg 9 -> -> 553 `i `ui ]
+[; ;model_config.c: 38: model_cfg.thrblk_boost_long = 553;
+"38
+[e = . _model_cfg 10 -> -> 553 `i `ui ]
+[; ;model_config.c: 40: model_cfg.thrblk_sustain_40pulses_esp = 553;
+"40
+[e = . _model_cfg 13 -> -> 553 `i `ui ]
+[; ;model_config.c: 41: model_cfg.thrblk_sustain_40pulses_shrt = 553;
+"41
+[e = . _model_cfg 14 -> -> 553 `i `ui ]
+[; ;model_config.c: 43: model_cfg.thrblk_bst_1st_long_cold = 553;
+"43
+[e = . _model_cfg 11 -> -> 553 `i `ui ]
+[; ;model_config.c: 44: model_cfg.thrblk_bst_1st_cold = 553;
+"44
+[e = . _model_cfg 12 -> -> 553 `i `ui ]
+[; ;model_config.c: 45: break;
+"45
+[e $U 4  ]
+[; ;model_config.c: 47: case SYSTEM_NORMAL_POWER:
+"47
+[e :U 7 ]
+[; ;model_config.c: 48: model_cfg.thrblk_heatup_cold_sp = 569;
+"48
+[e = . _model_cfg 0 -> -> 569 `i `ui ]
+[; ;model_config.c: 49: model_cfg.thrblk_heatup_warm_sp = 538;
+"49
+[e = . _model_cfg 1 -> -> 538 `i `ui ]
+[; ;model_config.c: 50: model_cfg.thrblk_rtu_sp = 569;
+"50
+[e = . _model_cfg 2 -> -> 569 `i `ui ]
+[; ;model_config.c: 52: model_cfg.thrblk_short_disp_sp = 538;
+"52
+[e = . _model_cfg 3 -> -> 538 `i `ui ]
+[; ;model_config.c: 53: model_cfg.thrblk_norm_disp_sp = 538;
+"53
+[e = . _model_cfg 4 -> -> 538 `i `ui ]
+[; ;model_config.c: 54: model_cfg.thrblk_long_disp_sp = 553;
+"54
+[e = . _model_cfg 5 -> -> 553 `i `ui ]
+[; ;model_config.c: 56: model_cfg.thrblk_disp_sp_trim = 530;
+"56
+[e = . _model_cfg 6 -> -> 530 `i `ui ]
+[; ;model_config.c: 57: model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+"57
+[e = . _model_cfg 7 -> -> 530 `i `ui ]
+[; ;model_config.c: 59: model_cfg.thrblk_boost_short = 553;
+"59
+[e = . _model_cfg 8 -> -> 553 `i `ui ]
+[; ;model_config.c: 60: model_cfg.thrblk_boost_normal = 553;
+"60
+[e = . _model_cfg 9 -> -> 553 `i `ui ]
+[; ;model_config.c: 61: model_cfg.thrblk_boost_long = 553;
+"61
+[e = . _model_cfg 10 -> -> 553 `i `ui ]
+[; ;model_config.c: 63: model_cfg.thrblk_sustain_40pulses_esp = 553;
+"63
+[e = . _model_cfg 13 -> -> 553 `i `ui ]
+[; ;model_config.c: 64: model_cfg.thrblk_sustain_40pulses_shrt = 553;
+"64
+[e = . _model_cfg 14 -> -> 553 `i `ui ]
+[; ;model_config.c: 66: model_cfg.thrblk_bst_1st_long_cold = 553;
+"66
+[e = . _model_cfg 11 -> -> 553 `i `ui ]
+[; ;model_config.c: 67: model_cfg.thrblk_bst_1st_cold = 553;
+"67
+[e = . _model_cfg 12 -> -> 553 `i `ui ]
+[; ;model_config.c: 68: break;
+"68
+[e $U 4  ]
+[; ;model_config.c: 70: case SYSTEM_HIGH_POWER:
+"70
+[e :U 8 ]
+[; ;model_config.c: 71: model_cfg.thrblk_heatup_cold_sp = 569;
+"71
+[e = . _model_cfg 0 -> -> 569 `i `ui ]
+[; ;model_config.c: 72: model_cfg.thrblk_heatup_warm_sp = 538;
+"72
+[e = . _model_cfg 1 -> -> 538 `i `ui ]
+[; ;model_config.c: 73: model_cfg.thrblk_rtu_sp = 569;
+"73
+[e = . _model_cfg 2 -> -> 569 `i `ui ]
+[; ;model_config.c: 75: model_cfg.thrblk_short_disp_sp = 538;
+"75
+[e = . _model_cfg 3 -> -> 538 `i `ui ]
+[; ;model_config.c: 76: model_cfg.thrblk_norm_disp_sp = 538;
+"76
+[e = . _model_cfg 4 -> -> 538 `i `ui ]
+[; ;model_config.c: 77: model_cfg.thrblk_long_disp_sp = 553;
+"77
+[e = . _model_cfg 5 -> -> 553 `i `ui ]
+[; ;model_config.c: 79: model_cfg.thrblk_disp_sp_trim = 530;
+"79
+[e = . _model_cfg 6 -> -> 530 `i `ui ]
+[; ;model_config.c: 80: model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+"80
+[e = . _model_cfg 7 -> -> 530 `i `ui ]
+[; ;model_config.c: 82: model_cfg.thrblk_boost_short = 553;
+"82
+[e = . _model_cfg 8 -> -> 553 `i `ui ]
+[; ;model_config.c: 83: model_cfg.thrblk_boost_normal = 553;
+"83
+[e = . _model_cfg 9 -> -> 553 `i `ui ]
+[; ;model_config.c: 84: model_cfg.thrblk_boost_long = 553;
+"84
+[e = . _model_cfg 10 -> -> 553 `i `ui ]
+[; ;model_config.c: 86: model_cfg.thrblk_sustain_40pulses_esp = 553;
+"86
+[e = . _model_cfg 13 -> -> 553 `i `ui ]
+[; ;model_config.c: 87: model_cfg.thrblk_sustain_40pulses_shrt = 553;
+"87
+[e = . _model_cfg 14 -> -> 553 `i `ui ]
+[; ;model_config.c: 89: model_cfg.thrblk_bst_1st_long_cold = 553;
+"89
+[e = . _model_cfg 11 -> -> 553 `i `ui ]
+[; ;model_config.c: 90: model_cfg.thrblk_bst_1st_cold = 553;
+"90
+[e = . _model_cfg 12 -> -> 553 `i `ui ]
+[; ;model_config.c: 91: break;
+"91
+[e $U 4  ]
+[; ;model_config.c: 93: case SYSTEM_AB_NORMAL_POWER:
+"93
+[e :U 9 ]
+[; ;model_config.c: 94: model_cfg.thrblk_heatup_cold_sp = 569;
+"94
+[e = . _model_cfg 0 -> -> 569 `i `ui ]
+[; ;model_config.c: 95: model_cfg.thrblk_heatup_warm_sp = 538;
+"95
+[e = . _model_cfg 1 -> -> 538 `i `ui ]
+[; ;model_config.c: 96: model_cfg.thrblk_rtu_sp = 569;
+"96
+[e = . _model_cfg 2 -> -> 569 `i `ui ]
+[; ;model_config.c: 98: model_cfg.thrblk_short_disp_sp = 538;
+"98
+[e = . _model_cfg 3 -> -> 538 `i `ui ]
+[; ;model_config.c: 99: model_cfg.thrblk_norm_disp_sp = 538;
+"99
+[e = . _model_cfg 4 -> -> 538 `i `ui ]
+[; ;model_config.c: 100: model_cfg.thrblk_long_disp_sp = 553;
+"100
+[e = . _model_cfg 5 -> -> 553 `i `ui ]
+[; ;model_config.c: 102: model_cfg.thrblk_disp_sp_trim = 530;
+"102
+[e = . _model_cfg 6 -> -> 530 `i `ui ]
+[; ;model_config.c: 103: model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+"103
+[e = . _model_cfg 7 -> -> 530 `i `ui ]
+[; ;model_config.c: 105: model_cfg.thrblk_boost_short = 569;
+"105
+[e = . _model_cfg 8 -> -> 569 `i `ui ]
+[; ;model_config.c: 106: model_cfg.thrblk_boost_normal = 569;
+"106
+[e = . _model_cfg 9 -> -> 569 `i `ui ]
+[; ;model_config.c: 107: model_cfg.thrblk_boost_long = 569;
+"107
+[e = . _model_cfg 10 -> -> 569 `i `ui ]
+[; ;model_config.c: 109: model_cfg.thrblk_sustain_40pulses_esp = 591;
+"109
+[e = . _model_cfg 13 -> -> 591 `i `ui ]
+[; ;model_config.c: 110: model_cfg.thrblk_sustain_40pulses_shrt = 591;
+"110
+[e = . _model_cfg 14 -> -> 591 `i `ui ]
+[; ;model_config.c: 112: model_cfg.thrblk_bst_1st_long_cold = 569;
+"112
+[e = . _model_cfg 11 -> -> 569 `i `ui ]
+[; ;model_config.c: 113: model_cfg.thrblk_bst_1st_cold = 569;
+"113
+[e = . _model_cfg 12 -> -> 569 `i `ui ]
+[; ;model_config.c: 114: break;
+"114
+[e $U 4  ]
+[; ;model_config.c: 116: default:
+"116
+[e :U 10 ]
+[; ;model_config.c: 117: model_cfg.thrblk_heatup_cold_sp = 569;
+"117
+[e = . _model_cfg 0 -> -> 569 `i `ui ]
+[; ;model_config.c: 118: model_cfg.thrblk_heatup_warm_sp = 538;
+"118
+[e = . _model_cfg 1 -> -> 538 `i `ui ]
+[; ;model_config.c: 119: model_cfg.thrblk_rtu_sp = 569;
+"119
+[e = . _model_cfg 2 -> -> 569 `i `ui ]
+[; ;model_config.c: 121: model_cfg.thrblk_short_disp_sp = 538;
+"121
+[e = . _model_cfg 3 -> -> 538 `i `ui ]
+[; ;model_config.c: 122: model_cfg.thrblk_norm_disp_sp = 538;
+"122
+[e = . _model_cfg 4 -> -> 538 `i `ui ]
+[; ;model_config.c: 123: model_cfg.thrblk_long_disp_sp = 553;
+"123
+[e = . _model_cfg 5 -> -> 553 `i `ui ]
+[; ;model_config.c: 125: model_cfg.thrblk_disp_sp_trim = 530;
+"125
+[e = . _model_cfg 6 -> -> 530 `i `ui ]
+[; ;model_config.c: 126: model_cfg.thrblk_disp_sp_trim_60Hz = 530;
+"126
+[e = . _model_cfg 7 -> -> 530 `i `ui ]
+[; ;model_config.c: 128: model_cfg.thrblk_boost_short = 553;
+"128
+[e = . _model_cfg 8 -> -> 553 `i `ui ]
+[; ;model_config.c: 129: model_cfg.thrblk_boost_normal = 553;
+"129
+[e = . _model_cfg 9 -> -> 553 `i `ui ]
+[; ;model_config.c: 130: model_cfg.thrblk_boost_long = 553;
+"130
+[e = . _model_cfg 10 -> -> 553 `i `ui ]
+[; ;model_config.c: 132: model_cfg.thrblk_sustain_40pulses_esp = 553;
+"132
+[e = . _model_cfg 13 -> -> 553 `i `ui ]
+[; ;model_config.c: 133: model_cfg.thrblk_sustain_40pulses_shrt = 553;
+"133
+[e = . _model_cfg 14 -> -> 553 `i `ui ]
+[; ;model_config.c: 135: model_cfg.thrblk_bst_1st_long_cold = 553;
+"135
+[e = . _model_cfg 11 -> -> 553 `i `ui ]
+[; ;model_config.c: 136: model_cfg.thrblk_bst_1st_cold = 553;
+"136
+[e = . _model_cfg 12 -> -> 553 `i `ui ]
+[; ;model_config.c: 137: break;
+"137
+[e $U 4  ]
+"138
+}
+[; ;model_config.c: 138: }
+[e $U 4  ]
+"22
+[e :U 5 ]
+[e [\ ( _SYS_POW_RANK_get_class ..  , $ -> . `E76 1 `uc 6
+ , $ -> . `E76 0 `uc 7
+ , $ -> . `E76 2 `uc 8
+ , $ -> . `E76 3 `uc 9
+ 10 ]
+"138
+[e :U 4 ]
+"139
+}
+[e :U 3 ]
+[; ;model_config.c: 139: }
+[; ;model_config.c: 140: }
+"140
+[e :UE 2 ]
+}

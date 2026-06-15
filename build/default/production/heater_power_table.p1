@@ -1,0 +1,509 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"16 heater_power_table.c
+[c E73 0 1 2 3 4 5 6 7 .. ]
+[n E73 . POW_0PC POW_20PC POW_40PC POW_50PC POW_60PC POW_80PC POW_100PC LAST_POW_ITEM  ]
+"27
+[c E92 1 2 3 4 5 .. ]
+[n E92 . SYSTEM_NORMAL_POWER SYSTEM_LOW_POWER SYSTEM_HIGH_POWER SYSTEM_AB_NORMAL_POWER LAST_POWER_VALUE  ]
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 28: typedef signed short long int int24_t;
+[; ;stdint.h: 36: typedef signed long int int32_t;
+[; ;stdint.h: 43: typedef unsigned char uint8_t;
+[; ;stdint.h: 49: typedef unsigned int uint16_t;
+[; ;stdint.h: 56: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 63: typedef unsigned long int uint32_t;
+[; ;stdint.h: 71: typedef signed char int_least8_t;
+[; ;stdint.h: 78: typedef signed int int_least16_t;
+[; ;stdint.h: 90: typedef signed short long int int_least24_t;
+[; ;stdint.h: 98: typedef signed long int int_least32_t;
+[; ;stdint.h: 105: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 111: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 121: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 128: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 137: typedef signed char int_fast8_t;
+[; ;stdint.h: 144: typedef signed int int_fast16_t;
+[; ;stdint.h: 156: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 164: typedef signed long int int_fast32_t;
+[; ;stdint.h: 171: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 177: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 187: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 194: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 200: typedef int32_t intmax_t;
+[; ;stdint.h: 205: typedef uint32_t uintmax_t;
+[; ;stdint.h: 210: typedef int16_t intptr_t;
+[; ;stdint.h: 215: typedef uint16_t uintptr_t;
+[; ;heater_power_table.h: 20: uint8_t HEATER_get_max_power (uint8_t system_class_power , uint8_t current_ix_flow);
+[; ;heater_power_table.h: 24: uint8_t HEATER_get_min_power (uint8_t system_class_power , uint8_t current_ix_flow);
+[; ;heater_power_table.h: 26: uint8_t HEATER_trim_power ( uint8_t system_class_power, uint8_t current_ix_flow);
+[; ;triac_mng.h: 15: void TRIAC_mng_ini ();
+[; ;triac_mng.h: 22: void TRIAC_rq_all_off ();
+[; ;triac_mng.h: 28: void TRIAC_heater_power_idx (uint8_t h_idx);
+[; ;triac_mng.h: 35: void TRIAC_steamer_power_idx (uint8_t s_idx);
+[; ;triac_mng.h: 42: void TRIAC_ev_water_mode (uint8_t rq_status);
+[; ;triac_mng.h: 49: void TRIAC_ev_steam_mode (uint8_t rq_status);
+[; ;triac_mng.h: 56: void TRIAC_ev_combo_mode (uint8_t rq_ev_combo);
+[; ;triac_mng.h: 57: typedef enum
+[; ;triac_mng.h: 58: {
+[; ;triac_mng.h: 59: EV_COMBO_NONE = 0,
+[; ;triac_mng.h: 60: EV_COMBO_ONLY_WATER,
+[; ;triac_mng.h: 61: EV_COMBO_ONLY_STEAM,
+[; ;triac_mng.h: 62: EV_COMBO_WATER_AND_STEAM,
+[; ;triac_mng.h: 64: EV_COMBO_LAST_ITEM
+[; ;triac_mng.h: 65: }ev_combo;
+[; ;triac_mng.h: 73: void TRIAC_water_pump_config (uint8_t enable_cmd, uint8_t pulse_mode, uint8_t on_wave, uint8_t off_wave);
+[; ;triac_mng.h: 75: typedef enum
+[; ;triac_mng.h: 76: {
+[; ;triac_mng.h: 77: PUMP_OFF = 0,
+[; ;triac_mng.h: 78: PUMP_ON,
+[; ;triac_mng.h: 80: PUMP_ENABLE_LAST_ITEM,
+[; ;triac_mng.h: 81: }e_pump_enable;
+[; ;triac_mng.h: 87: uint8_t TRIAC_pump_get_mode();
+[; ;triac_mng.h: 89: typedef enum
+[; ;triac_mng.h: 90: {
+[; ;triac_mng.h: 91: PUMP_FULL_MODE = 0,
+[; ;triac_mng.h: 92: PUMP_PULSE_MODE,
+[; ;triac_mng.h: 94: PUMP_LAST_ITEM,
+[; ;triac_mng.h: 95: }e_pump_pulse_mode;
+[; ;triac_mng.h: 98: typedef enum
+[; ;triac_mng.h: 99: {
+[; ;triac_mng.h: 100: POW_0PC = 0,
+[; ;triac_mng.h: 101: POW_20PC,
+[; ;triac_mng.h: 102: POW_40PC,
+[; ;triac_mng.h: 103: POW_50PC,
+[; ;triac_mng.h: 104: POW_60PC,
+[; ;triac_mng.h: 105: POW_80PC,
+[; ;triac_mng.h: 106: POW_100PC,
+[; ;triac_mng.h: 108: LAST_POW_ITEM
+[; ;triac_mng.h: 109: }e_power_percent_value;
+[; ;triac_mng.h: 117: void TRIAC_mng ();
+[; ;triac_mng.h: 122: uint8_t TRIAC_get_current_status();
+[; ;triac_mng.h: 127: bit TRIAC_get_heater_status();
+[; ;triac_mng.h: 128: bit TRIAC_get_steamer_status();
+[; ;triac_mng.h: 129: bit TRIAC_get_pump_status();
+[; ;triac_mng.h: 130: bit TRIAC_get_ev_steam_status();
+[; ;triac_mng.h: 131: bit TRIAC_get_ev_water_status();
+[; ;system_power_ranking.h: 18: void SYS_POW_RANK_init ();
+[; ;system_power_ranking.h: 20: uint8_t SYS_POW_RANK_get_class ();
+[; ;system_power_ranking.h: 21: typedef enum
+[; ;system_power_ranking.h: 22: {
+[; ;system_power_ranking.h: 23: SYSTEM_NORMAL_POWER = 1,
+[; ;system_power_ranking.h: 24: SYSTEM_LOW_POWER,
+[; ;system_power_ranking.h: 25: SYSTEM_HIGH_POWER,
+[; ;system_power_ranking.h: 26: SYSTEM_AB_NORMAL_POWER,
+[; ;system_power_ranking.h: 28: LAST_POWER_VALUE
+[; ;system_power_ranking.h: 29: }e_sys_pow_ranking;
+[; ;system_power_ranking.h: 31: uint16_t SYS_POW_RANK_get_peak_value();
+[; ;system_power_ranking.h: 32: void SYS_POW_RANK_run ();
+[; ;system_power_ranking.h: 34: void SYS_POW_RANK_ee ();
+"12 heater_power_table.c
+[v _HEATER_get_max_power `(uc ~T0 @X0 1 ef2`uc`uc ]
+"13
+{
+[; ;heater_power_table.c: 12: uint8_t HEATER_get_max_power (uint8_t system_class_power , uint8_t current_ix_flow)
+[; ;heater_power_table.c: 13: {
+[e :U _HEATER_get_max_power ]
+"12
+[v _system_class_power `uc ~T0 @X0 1 r1 ]
+[v _current_ix_flow `uc ~T0 @X0 1 r2 ]
+"13
+[f ]
+[v F105 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F105
+:U ..
+"16
+-> . `E73 0 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 6 `uc
+-> . `E73 6 `uc
+-> . `E73 6 `uc
+..
+]
+[v _low_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 16: const uint8_t low_power_table [10] = {POW_0PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC, POW_100PC};
+[e = _low_power_table F105 ]
+[v F107 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F107
+:U ..
+"19
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 6 `uc
+-> . `E73 6 `uc
+..
+]
+[v _normal_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 19: const uint8_t normal_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC };
+[e = _normal_power_table F107 ]
+[v F109 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F109
+:U ..
+"23
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+..
+]
+[v _high_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 23: const uint8_t high_power_table [10] = {POW_0PC, POW_20PC,POW_40PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC};
+[e = _high_power_table F109 ]
+[; ;heater_power_table.c: 25: if (current_ix_flow >= 0 && current_ix_flow < 10)
+"25
+[e $ ! && >= -> _current_ix_flow `i -> 0 `i < -> _current_ix_flow `i -> 10 `i 2  ]
+[; ;heater_power_table.c: 26: {
+"26
+{
+[; ;heater_power_table.c: 27: if (system_class_power == SYSTEM_LOW_POWER)
+"27
+[e $ ! == -> _system_class_power `i -> . `E92 1 `i 3  ]
+[; ;heater_power_table.c: 28: return(low_power_table[current_ix_flow]);
+"28
+[e ) *U + &U _low_power_table * -> _current_ix_flow `ux -> -> # *U &U _low_power_table `ui `ux ]
+[e $UE 1  ]
+[e $U 4  ]
+"29
+[e :U 3 ]
+[; ;heater_power_table.c: 29: else if (system_class_power == SYSTEM_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 0 `i 5  ]
+[; ;heater_power_table.c: 30: return(normal_power_table[current_ix_flow]);
+"30
+[e ) *U + &U _normal_power_table * -> _current_ix_flow `ux -> -> # *U &U _normal_power_table `ui `ux ]
+[e $UE 1  ]
+[e $U 6  ]
+"31
+[e :U 5 ]
+[; ;heater_power_table.c: 31: else if (system_class_power == SYSTEM_HIGH_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 2 `i 7  ]
+[; ;heater_power_table.c: 32: return (high_power_table[current_ix_flow]);
+"32
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 1  ]
+[e $U 8  ]
+"33
+[e :U 7 ]
+[; ;heater_power_table.c: 33: else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 3 `i 9  ]
+[; ;heater_power_table.c: 34: return (high_power_table[current_ix_flow]);
+"34
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 1  ]
+[e $U 10  ]
+"35
+[e :U 9 ]
+[; ;heater_power_table.c: 35: else
+[; ;heater_power_table.c: 36: return (POW_0PC);
+"36
+[e ) -> . `E73 0 `uc ]
+[e $UE 1  ]
+[e :U 10 ]
+[e :U 8 ]
+[e :U 6 ]
+[e :U 4 ]
+"37
+}
+[; ;heater_power_table.c: 37: }
+[e $U 11  ]
+"38
+[e :U 2 ]
+[; ;heater_power_table.c: 38: else
+[; ;heater_power_table.c: 39: return (POW_0PC);
+"39
+[e ) -> . `E73 0 `uc ]
+[e $UE 1  ]
+[e :U 11 ]
+[; ;heater_power_table.c: 40: }
+"40
+[e :UE 1 ]
+}
+"46
+[v _HEATER_get_min_power `(uc ~T0 @X0 1 ef2`uc`uc ]
+"47
+{
+[; ;heater_power_table.c: 46: uint8_t HEATER_get_min_power (uint8_t system_class_power , uint8_t current_ix_flow)
+[; ;heater_power_table.c: 47: {
+[e :U _HEATER_get_min_power ]
+"46
+[v _system_class_power `uc ~T0 @X0 1 r1 ]
+[v _current_ix_flow `uc ~T0 @X0 1 r2 ]
+"47
+[f ]
+[v F113 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F113
+:U ..
+"50
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 6 `uc
+..
+]
+[v _low_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 50: const uint8_t low_power_table [10] = {POW_0PC, POW_20PC,POW_20PC, POW_40PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC};
+[e = _low_power_table F113 ]
+[v F115 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F115
+:U ..
+"54
+-> . `E73 0 `uc
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+..
+]
+[v _normal_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 54: const uint8_t normal_power_table [10] = {POW_0PC, POW_0PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_60PC, POW_60PC, POW_80PC};
+[e = _normal_power_table F115 ]
+[v F117 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F117
+:U ..
+"58
+-> . `E73 0 `uc
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 1 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+..
+]
+[v _high_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 58: const uint8_t high_power_table [10] = {POW_0PC, POW_0PC, POW_20PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC};
+[e = _high_power_table F117 ]
+[; ;heater_power_table.c: 60: if (current_ix_flow >= 0 && current_ix_flow < 10)
+"60
+[e $ ! && >= -> _current_ix_flow `i -> 0 `i < -> _current_ix_flow `i -> 10 `i 13  ]
+[; ;heater_power_table.c: 61: {
+"61
+{
+[; ;heater_power_table.c: 62: if (system_class_power == SYSTEM_LOW_POWER)
+"62
+[e $ ! == -> _system_class_power `i -> . `E92 1 `i 14  ]
+[; ;heater_power_table.c: 63: return(low_power_table[current_ix_flow]);
+"63
+[e ) *U + &U _low_power_table * -> _current_ix_flow `ux -> -> # *U &U _low_power_table `ui `ux ]
+[e $UE 12  ]
+[e $U 15  ]
+"64
+[e :U 14 ]
+[; ;heater_power_table.c: 64: else if (system_class_power == SYSTEM_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 0 `i 16  ]
+[; ;heater_power_table.c: 65: return(normal_power_table[current_ix_flow]);
+"65
+[e ) *U + &U _normal_power_table * -> _current_ix_flow `ux -> -> # *U &U _normal_power_table `ui `ux ]
+[e $UE 12  ]
+[e $U 17  ]
+"66
+[e :U 16 ]
+[; ;heater_power_table.c: 66: else if (system_class_power == SYSTEM_HIGH_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 2 `i 18  ]
+[; ;heater_power_table.c: 67: return (high_power_table[current_ix_flow]);
+"67
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 12  ]
+[e $U 19  ]
+"68
+[e :U 18 ]
+[; ;heater_power_table.c: 68: else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 3 `i 20  ]
+[; ;heater_power_table.c: 69: return (high_power_table[current_ix_flow]);
+"69
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 12  ]
+[e $U 21  ]
+"70
+[e :U 20 ]
+[; ;heater_power_table.c: 70: else
+[; ;heater_power_table.c: 71: return (POW_0PC);
+"71
+[e ) -> . `E73 0 `uc ]
+[e $UE 12  ]
+[e :U 21 ]
+[e :U 19 ]
+[e :U 17 ]
+[e :U 15 ]
+"72
+}
+[; ;heater_power_table.c: 72: }
+[e $U 22  ]
+"73
+[e :U 13 ]
+[; ;heater_power_table.c: 73: else
+[; ;heater_power_table.c: 74: return (POW_0PC);
+"74
+[e ) -> . `E73 0 `uc ]
+[e $UE 12  ]
+[e :U 22 ]
+[; ;heater_power_table.c: 75: }
+"75
+[e :UE 12 ]
+}
+"79
+[v _HEATER_trim_power `(uc ~T0 @X0 1 ef2`uc`uc ]
+"80
+{
+[; ;heater_power_table.c: 79: uint8_t HEATER_trim_power ( uint8_t system_class_power, uint8_t current_ix_flow)
+[; ;heater_power_table.c: 80: {
+[e :U _HEATER_trim_power ]
+"79
+[v _system_class_power `uc ~T0 @X0 1 r1 ]
+[v _current_ix_flow `uc ~T0 @X0 1 r2 ]
+"80
+[f ]
+[v F121 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F121
+:U ..
+"83
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 6 `uc
+-> . `E73 6 `uc
+..
+]
+[v _low_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 83: const uint8_t low_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_80PC, POW_80PC, POW_80PC, POW_100PC, POW_100PC};
+[e = _low_power_table F121 ]
+[v F123 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F123
+:U ..
+"86
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+-> . `E73 5 `uc
+-> . `E73 6 `uc
+..
+]
+[v _normal_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 86: const uint8_t normal_power_table [10] = {POW_0PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC, POW_80PC, POW_100PC};
+[e = _normal_power_table F123 ]
+[v F125 `Cuc ~T0 @X0 -> 10 `i s ]
+[i F125
+:U ..
+"90
+-> . `E73 0 `uc
+-> . `E73 1 `uc
+-> . `E73 1 `uc
+-> . `E73 2 `uc
+-> . `E73 2 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 3 `uc
+-> . `E73 4 `uc
+-> . `E73 5 `uc
+..
+]
+[v _high_power_table `Cuc ~T0 @X0 -> 10 `i a ]
+[; ;heater_power_table.c: 90: const uint8_t high_power_table [10] = {POW_0PC, POW_20PC, POW_20PC, POW_40PC, POW_40PC, POW_50PC, POW_50PC, POW_50PC, POW_60PC, POW_80PC};
+[e = _high_power_table F125 ]
+[; ;heater_power_table.c: 92: if (current_ix_flow >= 0 && current_ix_flow < 10)
+"92
+[e $ ! && >= -> _current_ix_flow `i -> 0 `i < -> _current_ix_flow `i -> 10 `i 24  ]
+[; ;heater_power_table.c: 93: {
+"93
+{
+[; ;heater_power_table.c: 94: if (system_class_power == SYSTEM_LOW_POWER)
+"94
+[e $ ! == -> _system_class_power `i -> . `E92 1 `i 25  ]
+[; ;heater_power_table.c: 95: return(low_power_table[current_ix_flow]);
+"95
+[e ) *U + &U _low_power_table * -> _current_ix_flow `ux -> -> # *U &U _low_power_table `ui `ux ]
+[e $UE 23  ]
+[e $U 26  ]
+"96
+[e :U 25 ]
+[; ;heater_power_table.c: 96: else if (system_class_power == SYSTEM_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 0 `i 27  ]
+[; ;heater_power_table.c: 97: return(normal_power_table[current_ix_flow]);
+"97
+[e ) *U + &U _normal_power_table * -> _current_ix_flow `ux -> -> # *U &U _normal_power_table `ui `ux ]
+[e $UE 23  ]
+[e $U 28  ]
+"98
+[e :U 27 ]
+[; ;heater_power_table.c: 98: else if (system_class_power == SYSTEM_HIGH_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 2 `i 29  ]
+[; ;heater_power_table.c: 99: return (high_power_table[current_ix_flow]);
+"99
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 23  ]
+[e $U 30  ]
+"100
+[e :U 29 ]
+[; ;heater_power_table.c: 100: else if (system_class_power == SYSTEM_AB_NORMAL_POWER)
+[e $ ! == -> _system_class_power `i -> . `E92 3 `i 31  ]
+[; ;heater_power_table.c: 101: return (high_power_table[current_ix_flow]);
+"101
+[e ) *U + &U _high_power_table * -> _current_ix_flow `ux -> -> # *U &U _high_power_table `ui `ux ]
+[e $UE 23  ]
+[e $U 32  ]
+"102
+[e :U 31 ]
+[; ;heater_power_table.c: 102: else
+[; ;heater_power_table.c: 103: return (POW_0PC);
+"103
+[e ) -> . `E73 0 `uc ]
+[e $UE 23  ]
+[e :U 32 ]
+[e :U 30 ]
+[e :U 28 ]
+[e :U 26 ]
+"104
+}
+[; ;heater_power_table.c: 104: }
+[e $U 33  ]
+"105
+[e :U 24 ]
+[; ;heater_power_table.c: 105: else
+[; ;heater_power_table.c: 106: return (POW_0PC);
+"106
+[e ) -> . `E73 0 `uc ]
+[e $UE 23  ]
+[e :U 33 ]
+[; ;heater_power_table.c: 107: }
+"107
+[e :UE 23 ]
+}

@@ -1,0 +1,97 @@
+
+//funzione per la gestione della fase di heat up del thermoblock fino a rtu
+
+#include "fnct_thrmblk_heat_up.h"
+#include "mcc_generated_files/mcc.h"
+#include "external_ntc_table.h"
+#include "thermoblock_mng.h"
+#include "model_config.h"
+#include "coffee_fnct.h"
+#include "triac_mng.h"
+
+uint8_t heat_up_phase;
+
+void HEATER_heat_up()
+{
+    #define CHECK_CONDITIONS     0
+    #define START_COLD           1
+    #define START_WARM           2
+    #define START_SPEC_HEAT_CRTL 3   
+    #define COMPLETE             4
+
+    static uint16_t rq_heat_up_sp;
+    
+    switch (heat_up_phase)
+    {
+        case CHECK_CONDITIONS: 
+            //check per derivata bassa, quasi nulla per abilitare controllo heat up a calore specifico
+            if (ADC_GetFilteredDer(HEATER_OUT_DER) <= 4 && ADC_GetFilteredDer(HEATER_OUT_DER) >= -4)
+            {
+                if (ADC_GetFilteredValue(HEATER_OUT) < TEMP_87C)
+                {
+                    rq_heat_up_sp = model_cfg.thrblk_heatup_warm_sp;
+                    heat_up_phase = START_SPEC_HEAT_CRTL;
+                }
+                else
+                    heat_up_phase = COMPLETE;
+            }
+            //se il sistema non è stabile devo utilizzar in controllo di heat up predittivo
+            else
+            {
+                //verifico se sia necessario scaldare la macchina oppure si possa passarae
+                //subito in pronto all'uso
+                if (ADC_GetFilteredValue(HEATER_OUT) < TEMP_87C)
+                {
+                    //partenza da tiepidi   
+                    if (ADC_GetFilteredValue(HEATER_OUT) > TEMP_50C)
+                    {
+                        rq_heat_up_sp = model_cfg.thrblk_heatup_warm_sp;
+                        heat_up_phase = START_WARM;
+                    }
+                    //partenza da freddi
+                    else
+                    {
+                        rq_heat_up_sp = model_cfg.thrblk_heatup_cold_sp;
+                        heat_up_phase = START_COLD;
+                        COFFEE_enable_first_coffee();
+                    }
+                }
+                else
+                {
+                    heat_up_phase = COMPLETE;
+                } 
+            }
+        break;
+
+        case START_COLD: 
+            if (HEATING_COMPLETE == THRMBLK_heat_up(HU_COLD_START, rq_heat_up_sp))
+                heat_up_phase = COMPLETE;
+        break;
+
+        case START_WARM:
+            if (HEATING_COMPLETE == THRMBLK_heat_up(HU_WARM_START, rq_heat_up_sp))
+                heat_up_phase = COMPLETE;
+        break;
+
+        //qua viene eseguito il controllo di heat up utilizzando un controllo che tiene condo del 
+        //calore specifico dell'assieme caldaia e determine ed esegue il tempo di FULL POWER
+        //per innalzare di TOT gradi (differenziale Tstop - Tstart) la caldaia
+        case START_SPEC_HEAT_CRTL:
+            if(NEW_HEATING_COMPLETE == THRMBLK_heat_up_new(ADC_GetFilteredValue(HEATER_OUT),rq_heat_up_sp))
+                heat_up_phase = COMPLETE;
+        break;
+        
+        case COMPLETE:
+            heat_up_phase = CHECK_CONDITIONS;
+            break;
+
+        default:
+            heat_up_phase = CHECK_CONDITIONS;
+            break;
+    }
+}
+
+uint8_t GET_heater_heatup_sts()
+{
+    return (heat_up_phase);   
+}

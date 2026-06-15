@@ -1,0 +1,87 @@
+/* 
+ * File:   system_power_ranking.h
+ * Author: LELMS403
+ *
+ * Created on 23 maggio 2016, 16.25
+ */
+
+#ifndef SYSTEM_POWER_RANKING_H
+#define	SYSTEM_POWER_RANKING_H
+
+#ifdef	__cplusplus
+extern "C"
+{
+#endif
+
+    #include <stdint.h>
+
+    void SYS_POW_RANK_init ();              //< init function - to be called once
+    
+    uint8_t SYS_POW_RANK_get_class ();      //< give back system power class
+    typedef enum 
+    {
+        SYSTEM_NORMAL_POWER = 1,
+        SYSTEM_LOW_POWER,
+        SYSTEM_HIGH_POWER,
+        SYSTEM_AB_NORMAL_POWER,
+
+        LAST_POWER_VALUE
+    }e_sys_pow_ranking;
+    
+    //definisce per una compilazione internazione, se la macchina sta funzionanado come korea o interanziole 
+    uint8_t SYS_POW_RANK_is_it_korea();
+    typedef enum
+    {
+        NO_ITS_NOT = 0,
+        YES_IT_IS
+    }e_is_it_korea;
+
+    
+    uint16_t SYS_POW_RANK_get_raw_value();  //< give back current supply votlage
+    void SYS_POW_RANK_run ();               //< to be put on the main loop
+    
+    void SYS_POW_RANK_ee ();    //< ee values wr rqst.
+    
+//conversione ADC to voltage value --------------------------------------------
+#define VOLT_100    256 
+#define VOLT_105    270
+#define VOLT_110    282
+#define VOLT_115    296
+#define VOLT_120    310
+#define VOLT_125    324
+#define VOLT_130    340
+#define VOLT_135    354
+#define VOLT_140    368
+#define VOLT_145    380
+#define VOLT_150    396
+#define VOLT_155    408
+#define VOLT_160    424
+#define VOLT_165    438
+#define VOLT_170    454
+#define VOLT_175    466
+#define VOLT_180    480
+#define VOLT_185    496
+#define VOLT_190    510
+#define VOLT_195    526
+#define VOLT_200    540
+#define VOLT_205    552
+#define VOLT_210    566
+#define VOLT_215    584
+#define VOLT_220    598
+#define VOLT_225    612
+#define VOLT_230    624
+#define VOLT_235    640
+#define VOLT_240    654
+#define VOLT_245    670
+#define VOLT_250    682
+#define VOLT_255    698
+#define VOLT_260    714
+#define VOLT_265    728
+#define VOLT_270    744
+//-----------------------------------------------------------------------------    
+    
+#ifdef	__cplusplus
+}
+#endif
+
+#endif	/* SYSTEM_POWER_RANKING_H */

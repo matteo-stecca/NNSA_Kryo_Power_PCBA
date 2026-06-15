@@ -1,0 +1,70 @@
+
+/** ======================================================================= *
+ *  first release   : 07oct2011                                             *
+ *  description     : IFD soft regolation                                   *
+ * ======================================================================== */
+#define IFD_TEMP_reg_soft_0         (TEMP_140C - TEMP_135C)
+#define IFD_TEMP_reg_soft_1         (TEMP_140C - TEMP_130C)
+#define IFD_TEMP_reg_soft_2         (TEMP_140C - TEMP_125C)
+#define IFD_TEMP_reg_soft_3         (TEMP_140C - TEMP_115C)
+#define IFD_TEMP_reg_soft_4         (TEMP_140C - TEMP_105C)
+/** ======================================================================= *
+ *  first release   : 07oct2011                                             *
+*  description     : IFD dispensing regulation FOR STEAMER NORMAL POWER     *
+ * ======================================================================== */
+#define IFD_TEMP_reg_disp_0         0
+#define IFD_TEMP_reg_disp_1         (TEMP_170C - TEMP_149C) //20
+#define IFD_TEMP_reg_disp_2         (TEMP_170C - TEMP_141C)//(TEMP_160C - TEMP_136C) //40
+#define IFD_TEMP_reg_disp_3         (TEMP_170C - TEMP_136C)//(TEMP_160C - TEMP_132C) //60
+#define IFD_TEMP_reg_disp_4         (TEMP_170C - TEMP_134C) //100
+
+//#define IFD_TEMP_reg_disp_0         0
+//#define IFD_TEMP_reg_disp_1         (TEMP_170C - TEMP_145C) //20
+//#define IFD_TEMP_reg_disp_2         (TEMP_170C - TEMP_137C)//(TEMP_160C - TEMP_136C) //40
+//#define IFD_TEMP_reg_disp_3         (TEMP_170C - TEMP_132C)//(TEMP_160C - TEMP_132C) //60
+//#define IFD_TEMP_reg_disp_4         (TEMP_170C - TEMP_130C) //100
+
+ /** ====================================================================== *
+ *  first release   : 07oct2011                                             *
+ *  description     : IFD dispensing regulation FOR STEAMER HIGH POWER      *
+ * ======================================================================== */
+#define IFD_TEMP_reg_disp_HP_0         0
+#define IFD_TEMP_reg_disp_HP_1         (TEMP_170C - TEMP_155C)
+#define IFD_TEMP_reg_disp_HP_2         (TEMP_170C - TEMP_150C)
+#define IFD_TEMP_reg_disp_HP_3         (TEMP_170C - TEMP_145C)
+#define IFD_TEMP_reg_disp_HP_4         (TEMP_170C - TEMP_143C)
+#define IFD_TEMP_reg_disp_HP_5         (TEMP_170C - TEMP_140C)
+#define IFD_TEMP_reg_disp_HP_6         (TEMP_170C - TEMP_135C)
+#define IFD_TEMP_reg_disp_HP_7         (TEMP_170C - TEMP_130C)
+#define IFD_TEMP_reg_disp_HP_8         (TEMP_170C - TEMP_127C)
+#define IFD_TEMP_reg_disp_HP_9         (TEMP_170C - TEMP_120C)
+
+/** ======================================================================= *
+ *  first release   : 07oct2011                                             *
+ *  description     : IFD turn on with cafaffe regolation                   *
+ * ======================================================================== */
+#define IFD_TEMP_reg_turn_on_0      (TEMP_140C - TEMP_140C)
+#define IFD_TEMP_reg_turn_on_1      (TEMP_140C - TEMP_140C)
+#define IFD_TEMP_reg_turn_on_2      (TEMP_140C - TEMP_120C)
+#define IFD_TEMP_reg_turn_on_3      (TEMP_140C - TEMP_100C)
+#define IFD_TEMP_reg_turn_on_4      (TEMP_140C - TEMP_80C)
+#define IFD_TEMP_reg_turn_on_5      (TEMP_140C - TEMP_70C)
+#define IFD_TEMP_reg_turn_on_6      (TEMP_140C - TEMP_60C)
+#define IFD_TEMP_reg_turn_on_7      (TEMP_140C - TEMP_45C)
+#define IFD_TEMP_reg_turn_on_8      (TEMP_140C - TEMP_30C)
+#define IFD_TEMP_reg_turn_on_9      (TEMP_140C - TEMP_20C)
+
+/**======================================================================== *
+ *  first release   : 07oct2011                                             *
+ *  description     : IFD preheat before erogation regolation               *
+ * ======================================================================== */
+#define IFD_TEMP_reg_preheat_0      (TEMP_140C - TEMP_140C)
+#define IFD_TEMP_reg_preheat_1      (TEMP_140C - TEMP_135C)
+#define IFD_TEMP_reg_preheat_2      (TEMP_140C - TEMP_132C)
+#define IFD_TEMP_reg_preheat_3      (TEMP_140C - TEMP_131C)
+#define IFD_TEMP_reg_preheat_4      (TEMP_140C - TEMP_130C)
+#define IFD_TEMP_reg_preheat_5      (TEMP_140C - TEMP_129C)
+#define IFD_TEMP_reg_preheat_6      (TEMP_140C - TEMP_128C)
+#define IFD_TEMP_reg_preheat_7      (TEMP_140C - TEMP_127C)
+#define IFD_TEMP_reg_preheat_8      (TEMP_140C - TEMP_125C)
+#define IFD_TEMP_reg_preheat_9      (TEMP_140C - TEMP_120C)

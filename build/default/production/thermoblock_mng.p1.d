@@ -1,0 +1,27 @@
+ build/default/production/thermoblock_mng.d  \
+ build/default/production/thermoblock_mng.p1:  \
+ thermoblock_mng.c  \
+mcc_generated_files/fvr.h  \
+mcc_generated_files/cmp2.h  \
+mcc_generated_files/mcc.h  \
+system_power_ranking.h  \
+mcc_generated_files/eusart1.h  \
+pcb_ntc_table_3320ohm.h  \
+mcc_generated_files/device_config.h  \
+thermoblock_mng.h  \
+flowmeter_mng.h  \
+thermoblock_table.h  \
+heater_power_table.h  \
+external_ntc_table.h  \
+system_tic.h  \
+triac_mng.h  \
+mcc_generated_files/interrupt_manager.h  \
+model_config.h  \
+mcc_generated_files/tmr0.h  \
+mcc_generated_files/tmr1.h  \
+mcc_generated_files/tmr6.h  \
+eeprom_mng.h  \
+Debug.h  \
+mcc_generated_files/pin_manager.h  \
+mcc_generated_files/adcc.h  \
+auto_off_fnct.h 
